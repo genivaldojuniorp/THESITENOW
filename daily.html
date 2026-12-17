@@ -5,11 +5,14 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Daily | Genivaldo Junior</title>
   <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="language.css" />
+  <script src="language.js" defer></script>
 </head>
 <body>
   <div class="container">
+    <nav class="language-switcher language-switcher-top" aria-label="Idioma"><button type="button" data-language="en">EN</button><button type="button" data-language="pt">PT</button></nav>
     <aside class="sidebar">
-      <a href="index.html" class="back-link">← Index</a>
+      <a href="index.html" class="back-link" data-i18n="nav.index">← Home</a>
 
       <div class="profile-header">
         <img src="images/avatarzin.JPG" alt="Foto de perfil" class="avatar" />
@@ -17,7 +20,7 @@
       </div>
 
       <p class="subtitle">
-        Welcome to my world!
+        <span data-i18n="daily.welcome">Welcome to my world!</span>
       </p>
     </aside>
 
@@ -38,9 +41,9 @@ As for the iPad, iPadOS 18 is currently installed on 81 percent of iPads introdu
       </article>
 
       <article class="post">
-        <h2>Primeiro post de teste</h2>
+        <h2 data-i18n="daily.test">First test post</h2>
         <p>
-          Este é o primeiro post no meu diário. Aqui pretendo documentar todo o processo de aprendizagem e evolução como desenvolvedor.
+          <span data-i18n="daily.testbody">This is the first post in my journal. Here I plan to document my learning journey and growth as a developer.</span>
         </p>
       </article>
     </main>

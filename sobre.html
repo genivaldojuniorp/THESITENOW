@@ -5,6 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>About me - Genivaldo Junior</title>
   <link href="https://fonts.googleapis.com/css2?family=Special+Elite&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="language.css" />
+  <script src="language.js" defer></script>
   <style>
     :root {
       --bg-color: #fff;
@@ -227,10 +229,11 @@ font-weight: 200;
   </style>
 </head>
 <body>
+  <nav class="language-switcher language-switcher-top" aria-label="Idioma"><button type="button" data-language="en">EN</button><button type="button" data-language="pt">PT</button></nav>
   <a href="index.html" class="back-arrow">←</a>
 
-  <h1 class="hover-underline">About</h1>
-  <h2>A little more about who I am.</h2>
+  <h1 class="hover-underline" data-i18n="about.title">About</h1>
+  <h2 data-i18n="about.subtitle">A little more about who I am.</h2>
 
   <div class="galeria-fotos">
     <div class="foto-virando">
@@ -283,19 +286,19 @@ font-weight: 200;
   </div>
 
   <div class="bio-container">
-    <p>I’m a developer with a deep enthusiasm for crafting digital experiences that are as intuitive as they are impactful. My focus lies in web and iOS development, always aiming to create products that feel smooth, functional, and genuinely enjoyable to use.</p>
+    <p data-i18n="about.bio1">I’m a developer with a deep enthusiasm for crafting digital experiences that are as intuitive as they are impactful. My focus lies in web and iOS development, always aiming to create products that feel smooth, functional, and genuinely enjoyable to use.</p>
     
-    <p>In recent years, I’ve also been engaged in supporting Brazil’s growing developer community—sharing insights on UI design, frontend technologies, and iOS development. I value the power of thoughtful design and how it shapes the way we interact with technology daily.</p>
+    <p data-i18n="about.bio2">In recent years, I’ve also been engaged in supporting Brazil’s growing developer community—sharing insights on UI design, frontend technologies, and iOS development. I value the power of thoughtful design and how it shapes the way we interact with technology daily.</p>
     
-    <p>At my core, I’m driven by the ambition to build world-class applications. Recognition matters, but what truly motivates me is the potential to make a meaningful difference in people’s lives through what I create.</p>
+    <p data-i18n="about.bio3">At my core, I’m driven by the ambition to build world-class applications. Recognition matters, but what truly motivates me is the potential to make a meaningful difference in people’s lives through what I create.</p>
   </div>
 <footer class="footer">
   <hr class="footer-line">
-  <a href="#" class="footer-link" onclick="togglePopup()">Contact</a>
+  <a href="#" class="footer-link" data-i18n="about.contact" onclick="togglePopup()">Contact</a>
 
   <div id="popup" class="popup hidden">
-    <p>📧 e-mail: <strong>seuemail@email.com</strong></p>
-    <button onclick="togglePopup()">close</button>
+    <p>📧 <span data-i18n="about.email">e-mail:</span> <strong><a href="mailto:pessoal@genivaldojunior.com">pessoal@genivaldojunior.com</a></strong></p>
+    <button onclick="togglePopup()" data-i18n="about.close">close</button>
   </div>
 </footer>
 
