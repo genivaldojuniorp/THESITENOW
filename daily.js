@@ -20,6 +20,35 @@
     return el;
   };
 
+  function richParagraph(html) {
+    const paragraph = make('p');
+    const template = document.createElement('template');
+    template.innerHTML = html;
+    const allowed = new Set(['B', 'STRONG', 'I', 'EM', 'U', 'SPAN', 'FONT', 'A', 'BR']);
+    function copy(node, parent) {
+      if (node.nodeType === Node.TEXT_NODE) { parent.append(document.createTextNode(node.textContent)); return; }
+      if (node.nodeType !== Node.ELEMENT_NODE) return;
+      if (!allowed.has(node.tagName)) { [...node.childNodes].forEach(child => copy(child, parent)); return; }
+      const tag = node.tagName === 'FONT' ? 'span' : node.tagName.toLowerCase();
+      const clean = document.createElement(tag);
+      if (tag === 'span') {
+        const raw = node.getAttribute('color') || node.style.color || '';
+        const hex = raw.match(/^#[\da-f]{6}$/i);
+        const rgb = raw.match(/^rgb\(\s*(\d{1,3})\s*,\s*(\d{1,3})\s*,\s*(\d{1,3})\s*\)$/i);
+        if (hex) clean.style.color = hex[0];
+        else if (rgb && rgb.slice(1).every(value => Number(value) <= 255)) clean.style.color = `#${rgb.slice(1).map(value => Number(value).toString(16).padStart(2, '0')).join('')}`;
+      }
+      if (tag === 'a') {
+        const href = node.getAttribute('href') || '';
+        if (/^(https?:|mailto:|\/[^/]|#)/i.test(href)) { clean.href = href; clean.target = '_blank'; clean.rel = 'noopener noreferrer'; }
+      }
+      [...node.childNodes].forEach(child => copy(child, clean));
+      parent.append(clean);
+    }
+    [...template.content.childNodes].forEach(child => copy(child, paragraph));
+    return paragraph;
+  }
+
   function categoryName(value) {
     const map = {
       'Tecnologia': { en: 'Technology', pt: 'Tecnologia' },
@@ -33,6 +62,18 @@
   }
 
   function balanceParagraphs(paragraphs, columnCount) {
+    if (paragraphs.some(paragraph => /<\/?(?:b|strong|i|em|u|span|font|a)\b/i.test(String(paragraph)))) {
+      const columns = Array.from({ length: columnCount }, () => []);
+      const weights = Array(columnCount).fill(0);
+      paragraphs.forEach(paragraph => {
+        const text = new DOMParser().parseFromString(String(paragraph), 'text/html').body.textContent || '';
+        const words = text.trim().split(/\s+/).filter(Boolean).length;
+        const target = weights.indexOf(Math.min(...weights));
+        columns[target].push(String(paragraph));
+        weights[target] += words;
+      });
+      return columns;
+    }
     const source = paragraphs.map((paragraph) => String(paragraph).trim().split(/\s+/).filter(Boolean));
     const totalWords = source.reduce((total, words) => total + words.length, 0);
     const columns = Array.from({ length: columnCount }, () => []);
@@ -104,24 +145,29 @@
     const chunks = balanceParagraphs(paragraphs, 3);
     chunks.forEach((chunk, index) => {
       const column = make('div', 'article-column');
-      const wordCount = chunk.reduce((total, paragraph) => total + paragraph.split(/\s+/).filter(Boolean).length, 0);
+      const rich = paragraphs.some(paragraph => /<\/?(?:b|strong|i|em|u|span|font|a)\b/i.test(String(paragraph)));
+      const wordCount = chunk.reduce((total, paragraph) => total + (rich ? (new DOMParser().parseFromString(String(paragraph), 'text/html').body.textContent || '').split(/\s+/).filter(Boolean).length : paragraph.split(/\s+/).filter(Boolean).length), 0);
       const insertAfter = index === 1 && post.image ? Math.ceil(wordCount / 2) : Infinity;
       let seenWords = 0;
       let imageInserted = false;
 
       chunk.forEach((paragraph, paragraphIndex) => {
-        const paragraphWords = paragraph.split(/\s+/).filter(Boolean).length;
+        const paragraphText = rich ? new DOMParser().parseFromString(String(paragraph), 'text/html').body.textContent || '' : paragraph;
+        const paragraphWords = paragraphText.split(/\s+/).filter(Boolean).length;
         const dropcap = index === 0 && paragraphIndex === 0 ? 'dropcap' : '';
-        if (!imageInserted && seenWords < insertAfter && seenWords + paragraphWords >= insertAfter) {
+        if (!imageInserted && seenWords < insertAfter && seenWords + paragraphWords >= insertAfter && !rich) {
           const [before, after] = splitNearSentence(paragraph);
           if (before) column.append(make('p', dropcap, before));
           appendImage(column, post);
           imageInserted = true;
           if (after) column.append(make('p', '', after));
         } else {
-          column.append(make('p', dropcap, paragraph));
+          const rendered = rich ? richParagraph(paragraph) : make('p', '', paragraph);
+          if (dropcap) rendered.classList.add(dropcap);
+          column.append(rendered);
         }
         seenWords += paragraphWords;
+        if (index === 1 && rich && post.image && !imageInserted && seenWords >= insertAfter) { appendImage(column, post); imageInserted = true; }
       });
 
       if (index === 1 && post.image && !imageInserted) appendImage(column, post);
