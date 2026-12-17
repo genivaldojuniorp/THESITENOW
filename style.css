@@ -42,7 +42,7 @@ button, input, .post-card, .card-image, .card-art, .popup, .foto-frente, .foto-v
   z-index: 30;
   top: 18px;
   left: 18px;
-  display: inline-flex;
+  display: flex !important;
   width: var(--nav-size);
   height: var(--nav-size);
   align-items: center;
@@ -57,7 +57,9 @@ button, input, .post-card, .card-image, .card-art, .popup, .foto-frente, .foto-v
 }
 .back-link:hover, .back-button:hover, .back-arrow:hover { background: #fff !important; transform: translateX(-2px); }
 .back-link, .back-button, .back-arrow { font-size: 22px !important; line-height: 1 !important; }
-.back-link::before, .back-button::before { content: none !important; }
+.back-link::before, .back-button::before, .back-arrow::before { content: none !important; }
+.back-link svg, .back-button svg, .back-arrow svg { display: block; width: 22px; height: 22px; flex: 0 0 22px; overflow: visible; }
+.back-link svg path, .back-button svg path, .back-arrow svg path { fill: none; stroke: #000; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 
 .content { max-width: 800px; margin: 0 auto; padding: 40px; }
 .post { margin-bottom: 60px; }
