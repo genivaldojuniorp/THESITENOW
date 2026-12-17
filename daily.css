@@ -16,7 +16,7 @@ body.daily-page {
   -webkit-font-smoothing: antialiased;
 }
 .daily-header, .daily-main { width: min(100% - 48px, 1080px); margin-inline: auto; }
-.daily-header { padding: 35px 0 52px; border-bottom: 1px solid var(--line); }
+.daily-header { padding: 96px 0 52px; border-bottom: 1px solid var(--line); }
 .back-link { display: inline-block; color: var(--muted); text-decoration: none; font-size: 13px; margin-bottom: 42px; }
 .back-link:hover { color: var(--ink); }
 .identity { display: flex; align-items: center; gap: 10px; margin-bottom: 35px; font-size: 13px; font-weight: 600; }
@@ -66,7 +66,7 @@ body.reader-open { overflow: hidden; }
 @media (max-width: 760px) {
   .post-grid { grid-template-columns: 1fr; gap: 14px; }
   .post-card { min-height: 370px; }
-  .daily-header { padding-top: 28px; padding-bottom: 38px; }
+  .daily-header { padding-top: 88px; padding-bottom: 38px; }
   .daily-header .back-link { margin-bottom: 34px; }
   .identity { margin-bottom: 29px; }
   .article-body { grid-template-columns: repeat(2, minmax(0, 1fr)); }
