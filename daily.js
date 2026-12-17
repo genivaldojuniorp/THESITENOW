@@ -32,6 +32,58 @@
     return localized(map[value] || value);
   }
 
+  function balanceParagraphs(paragraphs, columnCount) {
+    const source = paragraphs.map((paragraph) => String(paragraph).trim().split(/\s+/).filter(Boolean));
+    const totalWords = source.reduce((total, words) => total + words.length, 0);
+    const columns = Array.from({ length: columnCount }, () => []);
+    let columnIndex = 0;
+    let columnWords = 0;
+    let wordsAssigned = 0;
+
+    source.forEach((words) => {
+      let offset = 0;
+      while (offset < words.length && columnIndex < columnCount) {
+        const columnsLeft = columnCount - columnIndex;
+        const target = Math.ceil((totalWords - wordsAssigned) / columnsLeft);
+        const take = Math.min(words.length - offset, Math.max(1, target - columnWords));
+        columns[columnIndex].push(words.slice(offset, offset + take).join(' '));
+        offset += take;
+        columnWords += take;
+        wordsAssigned += take;
+        if (columnWords >= target && columnIndex < columnCount - 1) {
+          columnIndex += 1;
+          columnWords = 0;
+        }
+      }
+    });
+    return columns;
+  }
+
+  function splitNearSentence(text) {
+    const words = text.split(/\s+/);
+    if (words.length < 2) return [text, ''];
+    const middle = Math.floor(words.length / 2);
+    const boundaries = [];
+    text.replace(/[.!?](?:["'”’)]*)?\s+/g, (match, offset) => {
+      const count = text.slice(0, offset + match.length).trim().split(/\s+/).length;
+      if (count > 0 && count < words.length) boundaries.push(count);
+      return match;
+    });
+    const splitAt = boundaries.length
+      ? boundaries.reduce((best, point) => Math.abs(point - middle) < Math.abs(best - middle) ? point : best, boundaries[0])
+      : middle;
+    return [words.slice(0, splitAt).join(' '), words.slice(splitAt).join(' ')];
+  }
+
+  function appendImage(column, post) {
+    const figure = make('figure', 'article-figure');
+    const image = make('img');
+    image.src = post.image;
+    image.alt = localized(post.imageAlt) || localized(post.title);
+    figure.append(image);
+    column.append(figure);
+  }
+
   function buildArticle(post) {
     const article = make('article', 'reader-article');
     article.dataset.article = 'published-' + post.id;
@@ -49,32 +101,32 @@
 
     const body = make('div', 'article-body');
     const paragraphs = localized(post.body) || [];
-    const chunks = [[], [], []];
-    const size = Math.ceil(paragraphs.length / 3) || 1;
-    paragraphs.forEach((paragraph, index) => chunks[Math.min(2, Math.floor(index / size))].push(paragraph));
+    const chunks = balanceParagraphs(paragraphs, 3);
     chunks.forEach((chunk, index) => {
       const column = make('div', 'article-column');
+      const wordCount = chunk.reduce((total, paragraph) => total + paragraph.split(/\s+/).filter(Boolean).length, 0);
+      const insertAfter = index === 1 && post.image ? Math.ceil(wordCount / 2) : Infinity;
+      let seenWords = 0;
+      let imageInserted = false;
+
       chunk.forEach((paragraph, paragraphIndex) => {
-        column.append(make('p', index === 0 && paragraphIndex === 0 ? 'dropcap' : '', paragraph));
+        const paragraphWords = paragraph.split(/\s+/).filter(Boolean).length;
+        const dropcap = index === 0 && paragraphIndex === 0 ? 'dropcap' : '';
+        if (!imageInserted && seenWords < insertAfter && seenWords + paragraphWords >= insertAfter) {
+          const [before, after] = splitNearSentence(paragraph);
+          if (before) column.append(make('p', dropcap, before));
+          appendImage(column, post);
+          imageInserted = true;
+          if (after) column.append(make('p', '', after));
+        } else {
+          column.append(make('p', dropcap, paragraph));
+        }
+        seenWords += paragraphWords;
       });
-      if (post.image && index === 1) {
-        const figure = make('figure', 'article-figure');
-        const image = make('img');
-        image.src = post.image;
-        image.alt = localized(post.imageAlt) || localized(post.title);
-        figure.append(image);
-        column.append(figure);
-      }
+
+      if (index === 1 && post.image && !imageInserted) appendImage(column, post);
       body.append(column);
     });
-    if (post.image && chunks[1].length === 0) {
-      const figure = make('figure', 'article-figure');
-      const image = make('img');
-      image.src = post.image;
-      image.alt = localized(post.imageAlt) || localized(post.title);
-      figure.append(image);
-      body.children[1].append(figure);
-    }
     article.append(body);
     return article;
   }
