@@ -128,6 +128,21 @@
       body.append(column);
     });
     article.append(body);
+
+    const attachments = Array.isArray(post.attachments) ? post.attachments.filter((src) => typeof src === 'string' && src) : [];
+    if (attachments.length) {
+      const gallery = make('div', 'article-gallery');
+      gallery.setAttribute('aria-label', language() === 'pt' ? 'Imagens anexadas ao post' : 'Images attached to the post');
+      attachments.forEach((src, index) => {
+        const figure = make('figure', 'article-figure attached-image');
+        const image = make('img');
+        image.src = src;
+        image.alt = `${localized(post.title)} · ${index + 1}`;
+        figure.append(image);
+        gallery.append(figure);
+      });
+      article.append(gallery);
+    }
     return article;
   }
 

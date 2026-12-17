@@ -81,3 +81,4 @@ body.reader-open { overflow: hidden; }
   .article-body { grid-template-columns: 1fr; max-width: 580px; font-size: 17px; line-height: 1.65; }
   .article-figure { width: min(88%, 370px); }
 }
+.article-gallery{display:grid;gap:28px;justify-items:center;margin:clamp(36px,7vw,80px) auto 0}.article-figure.attached-image{width:min(100%,720px);margin:0 auto}.article-figure.attached-image img{max-height:760px}
