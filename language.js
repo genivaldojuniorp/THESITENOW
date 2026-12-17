@@ -52,6 +52,7 @@
       button.classList.toggle('is-active', active);
     });
     try { localStorage.setItem('site-language', lang); } catch (_) { /* Storage may be disabled. */ }
+    window.dispatchEvent(new CustomEvent('site-language-changed', { detail: { language: lang } }));
   }
 
   let saved = null;
