@@ -292,7 +292,7 @@
     color: #555;
     opacity: 0.8;
     text-decoration: none;
-    font-family: Arial, sans-serif;
+    font-family: var(--site-font);
     transition: opacity 0.3s ease;
     cursor: pointer;
   }
@@ -307,13 +307,13 @@
     bottom: 50px;
     left: 50%;
     transform: translateX(-50%);
-    background: #fff;
+    background: var(--site-bg);
     border: 1px solid #ddd;
     border-radius: 12px;
     padding: 15px 20px;
     box-shadow: 0 10px 30px rgba(0,0,0,0.2);
     z-index: 100;
-    font-family: Arial, sans-serif;
+    font-family: var(--site-font);
     animation: fadeIn 0.3s ease-in-out;
   }
 
@@ -335,22 +335,6 @@
     to { opacity: 1; transform: translateX(-50%) translateY(0); }
   }
 
-  @media (prefers-color-scheme: dark) {
-    .footer-line {
-      background-color: rgba(255, 255, 255, 0.2);
-    }
-    .footer-link {
-      color: #ccc;
-    }
-    .popup {
-      background: #222;
-      color: #fff;
-      border-color: #555;
-    }
-    .popup button {
-      color: #66aaff;
-    }
-  }
 </style>
 
 <script>
