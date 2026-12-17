@@ -5,11 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="description" content="Notes on technology, learning, and everyday discoveries." />
   <title>Daily | Genivaldo Junior</title>
-  <link rel="stylesheet" href="style.css?v=2" />
-  <link rel="stylesheet" href="daily.css?v=2" />
-  <link rel="stylesheet" href="language.css" />
+  <link rel="stylesheet" href="style.css?v=3" />
+  <link rel="stylesheet" href="daily.css?v=3" />
+  <link rel="stylesheet" href="language.css?v=2" />
   <script src="language.js" defer></script>
-  <script src="daily.js" defer></script>
+  <script src="daily.js?v=2" defer></script>
 </head>
 <body class="daily-page">
   <nav class="language-switcher language-switcher-top" aria-label="Language">
@@ -18,7 +18,7 @@
   </nav>
 
   <header class="daily-header">
-    <a href="index.html" class="back-link" data-i18n="nav.back" aria-label="Back home">Home</a>
+    <a href="index.html" class="back-link" aria-label="Back home">←</a>
     <div class="identity">
       <img src="images/avatarzin.JPG" alt="Genivaldo Junior" class="avatar" />
       <span>Genivaldo Jr</span>
@@ -30,20 +30,20 @@
 
   <main class="daily-main">
     <section class="post-grid" aria-label="Daily posts">
-      <article class="post-card">
+      <article class="post-card" data-open-post="ios" role="button" tabindex="0" aria-label="Open the iOS 18 post">
         <div class="card-topline"><span data-i18n="daily.ios.tag">Technology</span><span>01</span></div>
         <img class="card-image" src="images/iphone.jpg" alt="iPhone" />
         <h2 data-i18n="daily.ios.title">How many iPhones are running iOS 18?</h2>
         <p class="card-summary" data-i18n="daily.ios.summary">A look at iOS 18 adoption across recent iPhones and iPads, and how it compares with last year's update.</p>
-        <button class="read-more" type="button" data-open-post="ios"><span data-i18n="daily.readMore">Read more</span><span aria-hidden="true">↗</span></button>
+        <span class="read-more"><span data-i18n="daily.readMore">Read more</span><span aria-hidden="true">↗</span></span>
       </article>
 
-      <article class="post-card">
+      <article class="post-card" data-open-post="learning" role="button" tabindex="0" aria-label="Open the learning post">
         <div class="card-topline"><span data-i18n="daily.test.tag">Learning</span><span>02</span></div>
         <div class="card-art" aria-hidden="true">✳</div>
         <h2 data-i18n="daily.test">First test post</h2>
         <p class="card-summary" data-i18n="daily.test.summary">A first note about this journal and the learning journey I want to document here.</p>
-        <button class="read-more" type="button" data-open-post="learning"><span data-i18n="daily.readMore">Read more</span><span aria-hidden="true">↗</span></button>
+        <span class="read-more"><span data-i18n="daily.readMore">Read more</span><span aria-hidden="true">↗</span></span>
       </article>
     </section>
   </main>

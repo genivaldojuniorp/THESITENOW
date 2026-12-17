@@ -24,8 +24,14 @@
     if (previousFocus) previousFocus.focus();
   }
 
-  document.querySelectorAll('[data-open-post]').forEach((button) => {
-    button.addEventListener('click', () => openPost(button.dataset.openPost));
+  document.querySelectorAll('.post-card[data-open-post]').forEach((card) => {
+    card.addEventListener('click', () => openPost(card.dataset.openPost));
+    card.addEventListener('keydown', (event) => {
+      if (event.key === 'Enter' || event.key === ' ') {
+        event.preventDefault();
+        openPost(card.dataset.openPost);
+      }
+    });
   });
   reader.querySelector('[data-close-reader]').addEventListener('click', closePost);
   document.addEventListener('keydown', (event) => {

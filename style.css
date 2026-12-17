@@ -1,26 +1,35 @@
 :root {
-  --site-bg: #faf9f6;
+  --site-bg: #fff;
   --site-paper: #fff;
-  --site-ink: #191919;
-  --site-muted: #77736d;
-  --site-line: #e8e5df;
+  --site-ink: #000;
+  --site-muted: #000;
+  --site-line: #d9d9d9;
   --site-font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
   --site-radius: 16px;
   --nav-size: 42px;
 }
 
 * { box-sizing: border-box; }
-html { min-height: 100%; background: var(--site-bg); }
+html { min-height: 100%; background: #fff !important; }
 body {
   margin: 0;
   min-height: 100vh;
-  color: var(--site-ink);
-  background: var(--site-bg);
+  color: #000 !important;
+  background: #fff !important;
   font-family: var(--site-font);
   font-size: 16px;
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
 }
+body * { color: #000 !important; }
+body button, body input, body .post-card, body .card-image, body .card-art,
+body .reader, body .reader-topbar, body .popup, body .language-switcher,
+body .foto-frente, body .foto-verso { background-color: #fff !important; }
+img { border-radius: 16px; }
+button, input, .post-card, .card-image, .card-art, .popup, .foto-frente, .foto-verso,
+.home-portrait, .language-switcher { border-radius: 16px; }
+.avatar, .home-avatar { border-radius: 50%; }
+.language-switcher { border-radius: 999px; }
 
 .page {
   width: min(100% - 48px, 1080px);
@@ -38,19 +47,17 @@ body {
   height: var(--nav-size);
   align-items: center;
   justify-content: center;
-  border: 1px solid var(--site-line);
+  border: 1px solid #000;
   border-radius: 50%;
-  background: rgba(255,255,255,.88);
-  color: var(--site-ink);
+  background: #fff !important;
+  color: #000 !important;
   text-decoration: none;
   font: 22px/1 var(--site-font);
   transition: background-color .18s ease, transform .18s ease;
 }
-.back-link:hover, .back-button:hover, .back-arrow:hover { background: #efede8; transform: translateX(-2px); }
-.back-link { font-size: 0; }
-.back-link::before, .back-button::before { content: "←"; font: 22px/1 var(--site-font); }
-.back-link, .back-button { overflow: hidden; font-size: 0 !important; white-space: nowrap; }
-.back-link::before, .back-button::before { flex: 0 0 auto; }
+.back-link:hover, .back-button:hover, .back-arrow:hover { background: #fff !important; transform: translateX(-2px); }
+.back-link, .back-button, .back-arrow { font-size: 22px !important; line-height: 1 !important; }
+.back-link::before, .back-button::before { content: none !important; }
 
 .content { max-width: 800px; margin: 0 auto; padding: 40px; }
 .post { margin-bottom: 60px; }
@@ -71,13 +78,15 @@ body.home-page { display: flex; align-items: center; justify-content: center; pa
 .home-intro p:last-child { color: var(--site-muted); }
 .home-menu { margin: 22px 0 28px; border-top: 1px solid var(--site-line); }
 .home-menu a { display: flex; align-items: center; justify-content: space-between; padding: 13px 4px; border-bottom: 1px solid var(--site-line); color: inherit; text-decoration: none; font-size: 17px; }
-.home-menu a span:last-child { font-size: 24px; line-height: 1; color: var(--site-muted); }
-.home-menu a:hover, .home-menu a:hover span:last-child { color: var(--site-muted); }
-.home-subscribe, .home-footer { color: var(--site-muted); font-size: 13px; }
+.home-menu a { border-radius: 12px; padding-inline: 12px; }
+.home-menu a span:last-child { font-size: 24px; line-height: 1; color: #000; }
+.home-menu a:hover, .home-menu a:hover span:last-child { color: #000; }
+.home-subscribe, .home-footer { color: #000; font-size: 13px; }
 .home-subscribe a, .home-footer a { color: var(--site-ink); }
 .home-email { display: flex; margin-top: 12px; }
-.home-email input { min-width: 0; flex: 1; padding: 11px 13px; border: 1px solid var(--site-line); border-radius: 10px 0 0 10px; background: var(--site-paper); color: var(--site-ink); font: inherit; }
-.home-email button { width: 46px; border: 0; border-radius: 0 10px 10px 0; background: var(--site-ink); color: white; font: inherit; cursor: pointer; }
+.home-email input { min-width: 0; flex: 1; padding: 11px 13px; border: 1px solid var(--site-line); border-radius: 12px 0 0 12px; background: #fff; color: #000; font: inherit; }
+.home-email button { width: 46px; border: 1px solid var(--site-line); border-radius: 0 12px 12px 0; background: #fff; color: #000; font: inherit; cursor: pointer; }
+input::placeholder { color: #000; opacity: 1; }
 .home-footer { margin-top: 24px; }
 .writing-page h1 { margin: 0 0 16px; font-size: clamp(32px, 5vw, 48px); line-height: 1.15; font-weight: 500; letter-spacing: -.035em; }
 .writing-page > p { max-width: 620px; margin: 0; color: var(--site-muted); font-size: 18px; }
