@@ -4,12 +4,26 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>About me - Genivaldo Junior</title>
-  <link rel="stylesheet" href="style.css?v=6" />
-  <link rel="stylesheet" href="language.css?v=2" />
-  <script src="language.js" defer></script>
+  <link href="https://fonts.googleapis.com/css2?family=Special+Elite&display=swap" rel="stylesheet" />
   <style>
+    :root {
+      --bg-color: #fff;
+      --text-color: #000;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg-color: #000;
+        --text-color: #fff;
+      }
+    }
+
     body {
-      padding: 0 24px 48px;
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 20px;
+      background: var(--bg-color);
+      color: var(--text-color);
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -19,13 +33,21 @@
       display: inline-block;
       position: relative;
       cursor: pointer;
-      margin: 0 auto 12px;
-      font-size: clamp(32px, 5vw, 48px);
-      color: var(--site-ink);
+      margin-bottom: 40px;
+      font-size: 27px;
+      color:rgb(10 10 10/var(--tw-text-opacity));
       font-weight: 500;
     }
 
-    h2 { margin: 0 0 48px; color: var(--site-muted); font-size: 16px; line-height: 1.5; font-weight: 400; }
+    h2 {
+    font-size: .875rem;
+margin-top: -41px;
+margin-bottom: 70px;
+color: rgb(110, 109, 109);
+--tw-text-opacity: 1;
+line-height: 1.25rem;
+font-weight: 200;
+    }
 
     h1.hover-underline::after {
       content: '';
@@ -44,9 +66,9 @@
 
     .galeria-fotos {
       position: relative;
-      width: min(100%, 960px);
-      max-width: 100%;
-      height: 300px;
+      width: 700px;
+      max-width: 90vw;
+      height: 280px;
       display: flex;
       justify-content: center;
       align-items: flex-start;
@@ -55,8 +77,8 @@
 
     .foto-virando {
       position: absolute;
-      width: clamp(190px, 24vw, 245px);
-      height: clamp(190px, 24vw, 245px);
+      width: 260px;
+      height: 260px;
       perspective: 1000px;
       transition: z-index 0.2s ease;
       cursor: pointer;
@@ -69,17 +91,17 @@
     }
     .foto-virando:nth-child(2) {
       top: 30px;
-      left: 24%;
+      left: 180px;
       transform: rotate(4deg);
     }
     .foto-virando:nth-child(3) {
       top: 5px;
-      left: 48%;
+      left: 350px;
       transform: rotate(-3deg);
     }
     .foto-virando:nth-child(4) {
       top: 25px;
-      left: 72%;
+      left: 520px;
       transform: rotate(6deg);
     }
 
@@ -132,10 +154,10 @@
       align-items: center;
       padding: 10px;
       text-align: center;
-      font-family: var(--site-font);
+      font-family: 'Special Elite', monospace;
       text-transform: uppercase;
       letter-spacing: 2px;
-      font-size: 13px;
+      font-size: 14px;
       font-style: normal;
     }
 
@@ -172,35 +194,43 @@
       .foto-virando {
         position: relative !important;
         transform: none !important;
-        width: min(88%, 320px);
-        height: auto;
-        aspect-ratio: 1;
+        width: 90%;
+        max-width: 320px;
         margin: 0 auto 20px;
       }
     }
 
     .bio-container {
-      width: min(100%, 720px);
-      margin: 48px auto 0;
-      padding: 0 8px;
+      max-width: 700px;
+      margin: 2rem auto;
+      padding: 0 1rem;
       text-align: center;
-      font-size: 16px;
-      line-height: 1.7;
-      color: var(--site-ink);
+      font-size: 1rem;
+      line-height: 1.8;
+      color: var(--text-color);
     }
-    .about-page { width: min(100% - 48px, 1000px); padding-top: 112px; }
-    .footer { width: min(100%, 720px); margin: 44px auto 0; color: var(--site-muted); text-align: center; font-size: 14px; }
-    .footer a { color: inherit; }
 
+    .back-arrow {
+      position: fixed;
+      top: 20px;
+      left: 20px;
+      font-size: 1.5rem;
+      color: #666;
+      text-decoration: none;
+      transition: opacity 0.3s ease;
+      z-index: 1000;
+    }
+
+    .back-arrow:hover {
+      opacity: 0.6;
+    }
   </style>
 </head>
 <body>
-  <nav class="language-switcher language-switcher-top" aria-label="Idioma"><button type="button" data-language="en">EN</button><button type="button" data-language="pt">PT</button></nav>
-  <a href="index.html" class="back-link" aria-label="Back home"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M15 5 8 12l7 7" /></svg></a>
+  <a href="index.html" class="back-arrow">←</a>
 
-  <main class="page about-page">
-  <h1 class="hover-underline" data-i18n="about.title">About</h1>
-  <h2 data-i18n="about.subtitle">A little more about who I am.</h2>
+  <h1 class="hover-underline">About</h1>
+  <h2>A little more about who I am.</h2>
 
   <div class="galeria-fotos">
     <div class="foto-virando">
@@ -253,22 +283,21 @@
   </div>
 
   <div class="bio-container">
-    <p data-i18n="about.bio1">I’m a developer with a deep enthusiasm for crafting digital experiences that are as intuitive as they are impactful. My focus lies in web and iOS development, always aiming to create products that feel smooth, functional, and genuinely enjoyable to use.</p>
+    <p>I’m a developer with a deep enthusiasm for crafting digital experiences that are as intuitive as they are impactful. My focus lies in web and iOS development, always aiming to create products that feel smooth, functional, and genuinely enjoyable to use.</p>
     
-    <p data-i18n="about.bio2">In recent years, I’ve also been engaged in supporting Brazil’s growing developer community—sharing insights on UI design, frontend technologies, and iOS development. I value the power of thoughtful design and how it shapes the way we interact with technology daily.</p>
+    <p>In recent years, I’ve also been engaged in supporting Brazil’s growing developer community—sharing insights on UI design, frontend technologies, and iOS development. I value the power of thoughtful design and how it shapes the way we interact with technology daily.</p>
     
-    <p data-i18n="about.bio3">At my core, I’m driven by the ambition to build world-class applications. Recognition matters, but what truly motivates me is the potential to make a meaningful difference in people’s lives through what I create.</p>
+    <p>At my core, I’m driven by the ambition to build world-class applications. Recognition matters, but what truly motivates me is the potential to make a meaningful difference in people’s lives through what I create.</p>
   </div>
 <footer class="footer">
   <hr class="footer-line">
-  <a href="#" class="footer-link" data-i18n="about.contact" onclick="togglePopup()">Contact</a>
+  <a href="#" class="footer-link" onclick="togglePopup()">Contact</a>
 
   <div id="popup" class="popup hidden">
-    <p>📧 <span data-i18n="about.email">e-mail:</span> <strong><a href="mailto:pessoal@genivaldojunior.com">pessoal@genivaldojunior.com</a></strong></p>
-    <button onclick="togglePopup()" data-i18n="about.close">close</button>
+    <p>📧 e-mail: <strong>seuemail@email.com</strong></p>
+    <button onclick="togglePopup()">close</button>
   </div>
 </footer>
-  </main>
 
 <style>
   .footer {
@@ -291,7 +320,7 @@
     color: #555;
     opacity: 0.8;
     text-decoration: none;
-    font-family: var(--site-font);
+    font-family: Arial, sans-serif;
     transition: opacity 0.3s ease;
     cursor: pointer;
   }
@@ -306,13 +335,13 @@
     bottom: 50px;
     left: 50%;
     transform: translateX(-50%);
-    background: var(--site-bg);
+    background: #fff;
     border: 1px solid #ddd;
     border-radius: 12px;
     padding: 15px 20px;
     box-shadow: 0 10px 30px rgba(0,0,0,0.2);
     z-index: 100;
-    font-family: var(--site-font);
+    font-family: Arial, sans-serif;
     animation: fadeIn 0.3s ease-in-out;
   }
 
@@ -334,6 +363,22 @@
     to { opacity: 1; transform: translateX(-50%) translateY(0); }
   }
 
+  @media (prefers-color-scheme: dark) {
+    .footer-line {
+      background-color: rgba(255, 255, 255, 0.2);
+    }
+    .footer-link {
+      color: #ccc;
+    }
+    .popup {
+      background: #222;
+      color: #fff;
+      border-color: #555;
+    }
+    .popup button {
+      color: #66aaff;
+    }
+  }
 </style>
 
 <script>

@@ -1,95 +1,49 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pt-BR">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Notes on technology, learning, and everyday discoveries." />
   <title>Daily | Genivaldo Junior</title>
-    <link rel="stylesheet" href="style.css?v=6" />
-  <link rel="stylesheet" href="daily.css?v=6" />
-  <link rel="stylesheet" href="language.css?v=2" />
-  <script src="language.js" defer></script>
-  <script src="daily.js?v=3" defer></script>
+  <link rel="stylesheet" href="style.css" />
 </head>
-<body class="daily-page">
-  <nav class="language-switcher language-switcher-top" aria-label="Language">
-    <button type="button" data-language="en" aria-pressed="false">EN</button>
-    <button type="button" data-language="pt" aria-pressed="false">PT</button>
-  </nav>
+<body>
+  <div class="container">
+    <aside class="sidebar">
+      <a href="index.html" class="back-link">← Index</a>
 
-  <header class="daily-header">
-    <a href="index.html" class="back-link" aria-label="Back home"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M15 5 8 12l7 7" /></svg></a>
-    <div class="identity">
-      <img src="images/avatarzin.JPG" alt="Genivaldo Junior" class="avatar" />
-      <span>Genivaldo Jr</span>
-    </div>
-    <h1 data-i18n="daily.heading">Daily</h1>
-    <p class="daily-intro" data-i18n="daily.lead">Small notes on technology, learning, and things worth remembering.</p>
-  </header>
+      <div class="profile-header">
+        <img src="images/avatarzin.JPG" alt="Foto de perfil" class="avatar" />
+        <h1>Genivaldo Jr</h1>
+      </div>
 
-  <main class="daily-main">
-    <section class="post-grid" aria-label="Daily posts">
-      <article class="post-card" data-open-post="ios" role="button" tabindex="0" aria-label="Open the iOS 18 post">
-        <div class="card-topline"><span data-i18n="daily.ios.tag">Technology</span><span>01</span></div>
-        <img class="card-image" src="images/iphone.jpg" alt="iPhone" />
-        <h2 data-i18n="daily.ios.title">How many iPhones are running iOS 18?</h2>
-        <p class="card-summary" data-i18n="daily.ios.summary">A look at iOS 18 adoption across recent iPhones and iPads, and how it compares with last year's update.</p>
-        <span class="read-more"><span data-i18n="daily.readMore">Read more</span><span aria-hidden="true">↗</span></span>
+      <p class="subtitle">
+        Welcome to my world!
+      </p>
+    </aside>
+
+    <main class="content">
+      <article class="post">
+        <div class="post-header">
+          <h2>☀️ Here's How Many iPhones Are Running iOS 18</h2>
+          <img src="images/iphone.jpg" alt="Supabase logo" class="post-image" />
+        </div>
+        <p>
+‌iOS 18‌ is now installed on 88 percent of iPhones introduced in the last four years (iPhone 13 and newer), and 82 percent of all active iPhones. ‌iOS 18‌ adoption has grown notably since earlier this year. In January, 76 percent of iPhones introduced in the last four years had ‌iOS 18‌ installed, while 68 percent of all iPhones were running the update.        </p>
+        <p>
+Compared to last year, ‌iOS 18‌ is more popular than iOS 17. In June 2024, 86 percent of all iPhones from the last four years had iOS 17, while 77 percent of all iPhones were running it.
+        </p>
+        <p>
+As for the iPad, iPadOS 18 is currently installed on 81 percent of iPads introduced in the last four years, while 71 percent of total devices run ‌iPadOS 18‌. ‌iPadOS 18‌ has also been adopted more rapidly than iPadOS 17 in June 2024. During that time period, iPadOS 17 was installed on 77 percent of all iPads released in the last four years and 68 percent of all iPads.
+        </p>
       </article>
 
-      <article class="post-card" data-open-post="learning" role="button" tabindex="0" aria-label="Open the learning post">
-        <div class="card-topline"><span data-i18n="daily.test.tag">Learning</span><span>02</span></div>
-        <div class="card-art" aria-hidden="true">✳</div>
-        <h2 data-i18n="daily.test">First test post</h2>
-        <p class="card-summary" data-i18n="daily.test.summary">A first note about this journal and the learning journey I want to document here.</p>
-        <span class="read-more"><span data-i18n="daily.readMore">Read more</span><span aria-hidden="true">↗</span></span>
+      <article class="post">
+        <h2>Primeiro post de teste</h2>
+        <p>
+          Este é o primeiro post no meu diário. Aqui pretendo documentar todo o processo de aprendizagem e evolução como desenvolvedor.
+        </p>
       </article>
-    </section>
-  </main>
-
-  <div class="reader" id="post-reader" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Post reader">
-    <div class="reader-topbar">
-      <span class="reader-brand">Genivaldo Jr <span>/</span> Daily</span>
-      <button class="close-reader" type="button" data-close-reader><span data-i18n="daily.close">Close</span><span aria-hidden="true">×</span></button>
-    </div>
-
-    <article class="reader-article" data-article="ios" hidden>
-      <header class="article-heading">
-        <p class="eyebrow" data-i18n="daily.ios.tag">Technology</p>
-        <h1 data-i18n="daily.ios.title">How many iPhones are running iOS 18?</h1>
-        <p class="article-deck" data-i18n="daily.ios.deck">iOS 18 adoption continues to grow across Apple's active devices.</p>
-        <p class="article-date">June 2025 · 3 min read</p>
-      </header>
-      <div class="article-body">
-        <div class="article-column">
-          <p class="dropcap" data-i18n="daily.ios.p1">iOS 18 is now installed on 88 percent of iPhones introduced in the last four years (iPhone 13 and newer), and 82 percent of all active iPhones. Adoption has grown notably since earlier this year. In January, 76 percent of iPhones introduced in the last four years had iOS 18 installed, while 68 percent of all iPhones were running the update.</p>
-        </div>
-        <div class="article-column">
-          <p data-i18n="daily.ios.p2">Compared with last year, iOS 18 is more popular than iOS 17. In June 2024, 86 percent of all iPhones from the last four years had iOS 17, while 77 percent of all iPhones were running it.</p>
-          <figure class="article-figure">
-            <img src="images/iphone.jpg" alt="iPhone shown in the original post" />
-            <figcaption data-i18n="daily.ios.caption">A snapshot of Apple's latest adoption figures.</figcaption>
-          </figure>
-        </div>
-        <div class="article-column">
-          <p data-i18n="daily.ios.p3">As for the iPad, iPadOS 18 is currently installed on 81 percent of iPads introduced in the last four years, while 71 percent of all active devices run the update. iPadOS 18 has also been adopted more rapidly than iPadOS 17 was in June 2024.</p>
-        </div>
-      </div>
-    </article>
-
-    <article class="reader-article" data-article="learning" hidden>
-      <header class="article-heading">
-        <p class="eyebrow" data-i18n="daily.test.tag">Learning</p>
-        <h1 data-i18n="daily.test">First test post</h1>
-        <p class="article-deck" data-i18n="daily.test.summary">A first note about this journal and the learning journey I want to document here.</p>
-        <p class="article-date">June 2025 · 1 min read</p>
-      </header>
-      <div class="article-body">
-        <div class="article-column">
-          <p class="dropcap" data-i18n="daily.test.p1">This is the first post in my journal. Here I plan to document what I learn, the projects I build, and the small discoveries that shape my growth as a developer.</p>
-        </div>
-      </div>
-    </article>
+    </main>
   </div>
 </body>
 </html>
