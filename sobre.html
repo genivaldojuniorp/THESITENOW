@@ -4,28 +4,12 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>About me - Genivaldo Junior</title>
-  <link href="https://fonts.googleapis.com/css2?family=Special+Elite&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
   <link rel="stylesheet" href="language.css" />
   <script src="language.js" defer></script>
   <style>
-    :root {
-      --bg-color: #fff;
-      --text-color: #000;
-    }
-
-    @media (prefers-color-scheme: dark) {
-      :root {
-        --bg-color: #000;
-        --text-color: #fff;
-      }
-    }
-
     body {
-      font-family: Arial, sans-serif;
-      margin: 0;
-      padding: 20px;
-      background: var(--bg-color);
-      color: var(--text-color);
+      padding: 0 24px 48px;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -35,21 +19,13 @@
       display: inline-block;
       position: relative;
       cursor: pointer;
-      margin-bottom: 40px;
-      font-size: 27px;
-      color:rgb(10 10 10/var(--tw-text-opacity));
+      margin: 0 auto 12px;
+      font-size: clamp(32px, 5vw, 48px);
+      color: var(--site-ink);
       font-weight: 500;
     }
 
-    h2 {
-    font-size: .875rem;
-margin-top: -41px;
-margin-bottom: 70px;
-color: rgb(110, 109, 109);
---tw-text-opacity: 1;
-line-height: 1.25rem;
-font-weight: 200;
-    }
+    h2 { margin: 0 0 48px; color: var(--site-muted); font-size: 16px; line-height: 1.5; font-weight: 400; }
 
     h1.hover-underline::after {
       content: '';
@@ -68,9 +44,9 @@ font-weight: 200;
 
     .galeria-fotos {
       position: relative;
-      width: 700px;
-      max-width: 90vw;
-      height: 280px;
+      width: min(100%, 960px);
+      max-width: 100%;
+      height: 300px;
       display: flex;
       justify-content: center;
       align-items: flex-start;
@@ -79,8 +55,8 @@ font-weight: 200;
 
     .foto-virando {
       position: absolute;
-      width: 260px;
-      height: 260px;
+      width: clamp(190px, 24vw, 245px);
+      height: clamp(190px, 24vw, 245px);
       perspective: 1000px;
       transition: z-index 0.2s ease;
       cursor: pointer;
@@ -93,17 +69,17 @@ font-weight: 200;
     }
     .foto-virando:nth-child(2) {
       top: 30px;
-      left: 180px;
+      left: 24%;
       transform: rotate(4deg);
     }
     .foto-virando:nth-child(3) {
       top: 5px;
-      left: 350px;
+      left: 48%;
       transform: rotate(-3deg);
     }
     .foto-virando:nth-child(4) {
       top: 25px;
-      left: 520px;
+      left: 72%;
       transform: rotate(6deg);
     }
 
@@ -156,10 +132,10 @@ font-weight: 200;
       align-items: center;
       padding: 10px;
       text-align: center;
-      font-family: 'Special Elite', monospace;
+      font-family: var(--site-font);
       text-transform: uppercase;
       letter-spacing: 2px;
-      font-size: 14px;
+      font-size: 13px;
       font-style: normal;
     }
 
@@ -196,42 +172,34 @@ font-weight: 200;
       .foto-virando {
         position: relative !important;
         transform: none !important;
-        width: 90%;
-        max-width: 320px;
+        width: min(88%, 320px);
+        height: auto;
+        aspect-ratio: 1;
         margin: 0 auto 20px;
       }
     }
 
     .bio-container {
-      max-width: 700px;
-      margin: 2rem auto;
-      padding: 0 1rem;
+      width: min(100%, 720px);
+      margin: 48px auto 0;
+      padding: 0 8px;
       text-align: center;
-      font-size: 1rem;
-      line-height: 1.8;
-      color: var(--text-color);
+      font-size: 16px;
+      line-height: 1.7;
+      color: var(--site-ink);
     }
+    .about-page { width: min(100% - 48px, 1000px); padding-top: 0; }
+    .footer { width: min(100%, 720px); margin: 44px auto 0; color: var(--site-muted); text-align: center; font-size: 14px; }
+    .footer a { color: inherit; }
 
-    .back-arrow {
-      position: fixed;
-      top: 20px;
-      left: 20px;
-      font-size: 1.5rem;
-      color: #666;
-      text-decoration: none;
-      transition: opacity 0.3s ease;
-      z-index: 1000;
-    }
-
-    .back-arrow:hover {
-      opacity: 0.6;
-    }
+    .back-arrow { font-size: 0; }
   </style>
 </head>
 <body>
   <nav class="language-switcher language-switcher-top" aria-label="Idioma"><button type="button" data-language="en">EN</button><button type="button" data-language="pt">PT</button></nav>
-  <a href="index.html" class="back-arrow">←</a>
+  <a href="index.html" class="back-arrow" aria-label="Back home">←</a>
 
+  <main class="page about-page">
   <h1 class="hover-underline" data-i18n="about.title">About</h1>
   <h2 data-i18n="about.subtitle">A little more about who I am.</h2>
 
@@ -301,6 +269,7 @@ font-weight: 200;
     <button onclick="togglePopup()" data-i18n="about.close">close</button>
   </div>
 </footer>
+  </main>
 
 <style>
   .footer {

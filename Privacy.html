@@ -5,30 +5,15 @@
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Privacy Policy</title>
 <link rel="stylesheet" href="language.css" />
+<link rel="stylesheet" href="style.css" />
 <script src="language.js" defer></script>
 <style>
-  body {
-    font-family: system-ui, sans-serif;
-    max-width: 600px;
-    margin: 50px auto;
-    padding: 0 15px;
-    color: #111;
-    background: #fff;
-  }
-  .back-arrow {
-   position: fixed;
-top: 20px;
-left: 20px;
-font-size: 1.5rem;
-color: #666;
-text-decoration: none;
-transition: opacity 0.3s ease;
-z-index: 1000;
-  }
+  body { width: min(100% - 48px, 720px); margin: 0 auto; padding: 112px 0 64px; }
+  .back-arrow { font-size: 0; }
   h1 {
     font-weight: 500;
-    margin-bottom: 1rem;
-    font-size: 27px;
+    margin: 0 0 1rem;
+    font-size: clamp(32px, 5vw, 48px);
     position: relative;
     padding-left: 40px; /* Espaço para a setinha */
     cursor: default;
@@ -62,6 +47,7 @@ z-index: 1000;
 <body>
   <nav class="language-switcher language-switcher-top" aria-label="Idioma"><button type="button" data-language="en">EN</button><button type="button" data-language="pt">PT</button></nav>
   <a href="index.html" class="back-arrow" aria-label="Go back">←</a>
+  <main class="privacy-page">
   <h1 data-i18n="privacy.title">Privacy Policy</h1>
   <p><strong data-i18n="privacy.updated">Last updated:</strong> June 5, 2025</p>
 
@@ -70,5 +56,6 @@ z-index: 1000;
   <p data-i18n="privacy.p3">You can use the site anonymously and with peace of mind.</p>
 
   <p><span data-i18n="privacy.p4">If you have questions, contact us at</span> <a href="mailto:pessoal@genivaldojunior.com">pessoal@genivaldojunior.com</a>.</p>
+  </main>
 </body>
 </html>

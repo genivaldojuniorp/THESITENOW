@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" class="bg-white text-black">
+<html lang="en">
   <head>
     <meta name="description" content="A blog about technology, Apple, web and mobile development. Tips, tutorials, and insights on iOS, Swift, and modern tools.">
 <meta name="robots" content="index, follow">
@@ -7,80 +7,80 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Genivaldo Junior</title>
+    <link rel="stylesheet" href="style.css" />
     <link rel="stylesheet" href="language.css" />
-    <script src="https://cdn.tailwindcss.com"></script>
     <script src="language.js" defer></script>
   </head>
-  <body class="p-6 font-sans max-w-5xl mx-auto flex flex-col items-center justify-center min-h-screen">
+  <body class="home-page">
     <nav class="language-switcher language-switcher-top" aria-label="Language" aria-label="Idioma">
       <button type="button" data-language="en" aria-pressed="true">EN</button>
       <button type="button" data-language="pt" aria-pressed="false">PT</button>
     </nav>
-    <div class="flex flex-col md:flex-row items-start gap-10">
+    <main class="home-layout">
       
       <!-- FOTO GRANDE -->
-      <div class="rounded-2xl overflow-hidden w-full md:w-1/2">
-        <img src="images/foto.png" alt="Genivaldo Junior" class="w-full object-cover" />
+      <div class="home-portrait">
+        <img src="images/foto.png" alt="Genivaldo Junior" />
       </div>
 
       <!-- LADO DIREITO -->
-      <div class="w-full md:w-1/2">
+      <div class="home-copy">
         
         <!-- FRASE HELLO -->
-        <div class="flex items-center gap-3 mt-[23px]">
-          <img src="images/avatarzin.JPG" class="w-10 h-10 rounded-full" alt="Avatar" />
+        <div class="home-intro">
+          <img src="images/avatarzin.JPG" class="home-avatar" alt="Avatar" />
           <div>
-            <p class="text-lg font-semibold">
+            <p>
               <span data-i18n="home.intro">Hello — I'm <strong>Genivaldo Junior</strong>, a software engineering student in Brazil.</span>
             </p>
-            <p class="text-gray-600">
+            <p>
               <span data-i18n="home.description">Design and tech lover, creating content and sharing knowledge over the internet. Find out a little more
-              <a href="sobre.html" class="underline text-black-500 hover:text-gray-500">about me</a>.
+              <a href="sobre.html">about me</a>.
               </span>
             </p>
           </div>
         </div>
 
         <!-- MENU LIMPO E HARMÔNICO -->
-        <div class="mt-6 space-y-1">
-          <a href="daily.html" class="flex justify-between items-center text-lg px-3 py-3 hover:bg-gray-100 hover:text-gray-500 rounded">
+        <nav class="home-menu">
+          <a href="daily.html">
             <span data-i18n="nav.daily">Daily</span> <span>›</span>
           </a>
-          <a href="#" class="flex justify-between items-center text-lg px-3 py-3 hover:bg-gray-100 hover:text-gray-500 rounded">
+          <a href="#">
             <span data-i18n="nav.things">Things</span> <span>›</span>
           </a>
-          <a href="writing.html" class="flex justify-between items-center text-lg px-3 py-3 hover:bg-gray-100 hover:text-gray-500 rounded">
+          <a href="writing.html">
             <span data-i18n="nav.writing">Writing</span> <span>›</span>
           </a>
-        </div>
+        </nav>
 
         <!-- NEWSLETTER -->
-        <div class="mt-8">
-          <p class="text-sm text-gray-500">
+        <div class="home-subscribe">
+          <p>
             <span data-i18n="home.subscribe">Subscribe below, and join me on</span>
-            <a href="#" class="text-black-500 underline hover:text-gray-500">Youtube</a>,
-            <a href="#" class="text-black-500 underline hover:text-gray-500">LinkedIn</a>,
-            <a href="#" class="text-black-500 underline hover:text-gray-500">Github</a>,
-            <a href="#" class="text-black-500 underline hover:text-gray-500">Threads</a>,
-            <a href="#" class="text-black-500 underline hover:text-gray-500">Instagram</a>,
-            <a href="#" class="text-black-500 underline hover:text-gray-500">X</a>.
+            <a href="#">Youtube</a>,
+            <a href="#">LinkedIn</a>,
+            <a href="#">Github</a>,
+            <a href="#">Threads</a>,
+            <a href="#">Instagram</a>,
+            <a href="#">X</a>.
           </p>
-          <div class="flex mt-3">
-            <input type="email" placeholder="Enter your email" data-i18n-placeholder="home.email" class="p-2 border rounded-l w-full" />
-            <button class="bg-gray-800 text-white px-4 rounded-r">→</button>
+          <div class="home-email">
+            <input type="email" placeholder="Enter your email" data-i18n-placeholder="home.email" />
+            <button type="button" aria-label="Subscribe">→</button>
           </div>
         </div>
 
         <!-- RODAPÉ -->
-        <footer class="mt-6 text-sm text-gray-500">
-          <p class="mb-2" data-i18n="home.copyright">Copyright 2025 · Made by Genivaldo Junior</p>
+        <footer class="home-footer">
+          <p data-i18n="home.copyright">Copyright 2025 · Made by Genivaldo Junior</p>
           <p>
-            <a href="#" class="underline hover:text-gray-500" data-i18n="home.contact">Contact</a> ::
-            <a href="Privacy.html" class="underline hover:text-gray-500" data-i18n="home.privacy">Privacy</a> ::
-            <a href="#" class="underline hover:text-gray-500" data-i18n="home.terms">Terms</a>
+            <a href="#" data-i18n="home.contact">Contact</a> ::
+            <a href="Privacy.html" data-i18n="home.privacy">Privacy</a> ::
+            <a href="#" data-i18n="home.terms">Terms</a>
           </p>
         </footer>
       </div>
-    </div>
+    </main>
   </body>
 </html>
