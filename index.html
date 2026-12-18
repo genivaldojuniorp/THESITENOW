@@ -9,9 +9,13 @@
   <title>Genivaldo Junior</title>
   <link rel="stylesheet" href="style.css?v=7" />
   <link rel="stylesheet" href="language.css?v=2" />
+  <script>if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('intro-enabled');</script>
   <script src="language.js" defer></script>
 </head>
 <body class="home-page">
+  <div class="site-intro" aria-hidden="true">
+    <span class="site-intro-mark">GJ</span>
+  </div>
   <nav class="language-switcher language-switcher-top" aria-label="Idioma">
     <button type="button" data-language="en" aria-pressed="true">EN</button>
     <button type="button" data-language="pt" aria-pressed="false">PT</button>
@@ -41,5 +45,14 @@
       </footer>
     </div>
   </main>
+  <script>
+    const siteIntro = document.querySelector('.site-intro');
+    if (siteIntro && document.documentElement.classList.contains('intro-enabled')) {
+      window.setTimeout(() => {
+        siteIntro.classList.add('is-leaving');
+        window.setTimeout(() => document.documentElement.classList.remove('intro-enabled'), 420);
+      }, 680);
+    }
+  </script>
 </body>
 </html>
