@@ -283,3 +283,9 @@ html.intro-enabled .site-intro {
 .home-email input[type="email"] { width: 100% !important; height: 42px !important; min-height: 42px !important; padding: 10px 13px !important; border: 1px solid var(--site-line) !important; border-right: 0 !important; border-radius: 12px 0 0 12px !important; background: #fff !important; color: #000 !important; font: inherit !important; box-shadow: none !important; }
 .home-email .ml-form-recaptcha { grid-column: 1 / -1 !important; grid-row: 2 !important; margin: 9px 0 0 !important; transform: scale(.78); transform-origin: left top; }
 .home-email .ml-form-embedSubmitLoad { display: none !important; }
+
+
+/* Match MailerLite's embedded submit control to the compact field. */
+#mlb2-50107456 .ml-form-embedSubmit .primary { width: 46px !important; height: 42px !important; min-height: 42px !important; padding: 0 !important; border: 1px solid var(--site-line) !important; border-radius: 0 12px 12px 0 !important; background: #fff !important; color: transparent !important; font: 0/0 var(--site-font) !important; box-shadow: none !important; }
+#mlb2-50107456 .ml-form-embedSubmit .primary::after { content: "→"; color: #000 !important; font: 16px/1 var(--site-font) !important; }
+#mlb2-50107456 input[type="email"] { border: 1px solid var(--site-line) !important; border-right: 0 !important; border-radius: 12px 0 0 12px !important; }
