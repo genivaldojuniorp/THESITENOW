@@ -257,3 +257,11 @@ html.intro-enabled .site-intro {
 .home-email .ml-embedded input { width: 100% !important; min-height: 44px; padding: 11px 13px !important; border: 1px solid var(--site-line) !important; border-radius: 12px !important; background: #fff !important; color: #000 !important; font: inherit !important; }
 .home-email .ml-embedded button { min-height: 44px; border: 1px solid #000 !important; border-radius: 12px !important; background: #000 !important; color: #fff !important; font: inherit !important; }
 .home-email .ml-embedded button * { color: #fff !important; }
+
+
+/* MailerLite newsletter embed */
+.home-email { display: block; margin-top: 12px; }
+.home-email .ml-embedded, .home-email .ml-embedded * { color: #000 !important; font-family: var(--site-font) !important; }
+.home-email .ml-embedded input { width: 100% !important; min-height: 44px; padding: 11px 13px !important; border: 1px solid var(--site-line) !important; border-radius: 12px !important; background: #fff !important; color: #000 !important; font: inherit !important; }
+.home-email .ml-embedded button { min-height: 44px; border: 1px solid #000 !important; border-radius: 12px !important; background: #000 !important; color: #fff !important; font: inherit !important; }
+.home-email .ml-embedded button * { color: #fff !important; }
