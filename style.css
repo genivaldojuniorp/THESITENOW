@@ -99,3 +99,35 @@ input::placeholder { color: #000; opacity: 1; }
   .home-portrait { max-height: 440px; }
   .home-portrait img { max-height: 440px; aspect-ratio: 4 / 3; object-position: center 40%; }
 }
+
+
+/* Quiet landing animation for the homepage. */
+.site-intro { display: none; }
+html.intro-enabled .site-intro {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background: #fff;
+  opacity: 1;
+  transition: opacity .38s ease;
+}
+.site-intro-mark {
+  display: block;
+  color: #000 !important;
+  font: 600 52px/.9 var(--site-font);
+  letter-spacing: -.13em;
+  padding-right: .13em;
+  opacity: 0;
+  transform: translateY(-110vh);
+  animation: site-mark-drop .62s cubic-bezier(.2, .82, .28, 1) .04s forwards;
+}
+.site-intro.is-leaving { opacity: 0; pointer-events: none; }
+@keyframes site-mark-drop {
+  0% { opacity: 0; transform: translateY(-110vh); }
+  18% { opacity: 1; }
+  78% { opacity: 1; transform: translateY(8px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
