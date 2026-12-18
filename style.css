@@ -289,3 +289,16 @@ html.intro-enabled .site-intro {
 #mlb2-50107456 .ml-form-embedSubmit .primary { width: 46px !important; height: 42px !important; min-height: 42px !important; padding: 0 !important; border: 1px solid var(--site-line) !important; border-radius: 0 12px 12px 0 !important; background: #fff !important; color: transparent !important; font: 0/0 var(--site-font) !important; box-shadow: none !important; }
 #mlb2-50107456 .ml-form-embedSubmit .primary::after { content: "→"; color: #000 !important; font: 16px/1 var(--site-font) !important; }
 #mlb2-50107456 input[type="email"] { border: 1px solid var(--site-line) !important; border-right: 0 !important; border-radius: 12px 0 0 12px !important; }
+
+/* Keep the MailerLite signup compact and match the original underline style. */
+#mlb2-50107456, #mlb2-50107456 .ml-form-embedWrapper, #mlb2-50107456 .ml-form-embedBody { max-width: 100% !important; width: 100% !important; padding: 0 !important; margin: 0 !important; border: 0 !important; background: transparent !important; box-shadow: none !important; }
+#mlb2-50107456 .ml-form-embedContent { display: none !important; }
+#mlb2-50107456 form { display: grid !important; grid-template-columns: minmax(0, 1fr) 46px !important; gap: 0 !important; align-items: start !important; }
+#mlb2-50107456 .ml-form-fieldRow, #mlb2-50107456 .ml-field-group { grid-column: 1 !important; grid-row: 1 !important; width: 100% !important; margin: 0 !important; }
+#mlb2-50107456 input[type=email] { width: 100% !important; height: 42px !important; padding: 0 12px !important; border: 1px solid var(--site-line) !important; border-right: 0 !important; border-radius: 12px 0 0 12px !important; background: #fff !important; font: 14px var(--site-font) !important; box-shadow: none !important; }
+#mlb2-50107456 .ml-form-embedSubmit { grid-column: 2 !important; grid-row: 1 !important; width: 46px !important; margin: 0 !important; padding: 0 !important; }
+#mlb2-50107456 .ml-form-embedSubmit button.primary { appearance: none !important; -webkit-appearance: none !important; display: block !important; width: 46px !important; height: 42px !important; min-height: 42px !important; padding: 0 !important; border: 1px solid var(--site-line) !important; border-radius: 0 12px 12px 0 !important; background: #fff !important; color: transparent !important; font-size: 0 !important; line-height: 0 !important; box-shadow: none !important; }
+#mlb2-50107456 .ml-form-embedSubmit button.primary::after { content: '→' !important; display: block !important; color: #000 !important; font: 16px/1 var(--site-font) !important; }
+#mlb2-50107456 .ml-form-embedSubmit button.primary span { display: none !important; }
+#mlb2-50107456 .g-recaptcha { grid-column: 1 / -1 !important; grid-row: 2 !important; margin: 10px 0 0 !important; transform: scale(.78); transform-origin: top left; }
+#mlb2-50107456 .ml-form-successBody, #mlb2-50107456 .ml-form-errorBody { grid-column: 1 / -1 !important; }
