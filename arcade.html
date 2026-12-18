@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Faça uma pausa no GJ Arcade: abra o MacBook e jogue Snake, Memória e Reflexo." />
+  <meta name="theme-color" content="#f8f8f8" />
+  <title>GJ Arcade · Genivaldo Junior</title>
+  <link rel="stylesheet" href="style.css?v=15" />
+  <link rel="stylesheet" href="language.css?v=2" />
+  <style>
+    body.arcade-page { min-height:100vh; background:#f8f8f8!important; color:#161616!important; }
+    #arcadeRoot { min-height:100vh; padding:22px 26px 38px; font-family:var(--site-font); color:#161616; }
+    #arcadeRoot * { box-sizing:border-box; }
+    .arcade-header { width:min(100%,1120px); margin:0 auto; display:flex; align-items:center; justify-content:space-between; }
+    .arcade-back { display:inline-flex; align-items:center; gap:9px; color:#222!important; text-decoration:none; font-size:14px; }
+    .arcade-back:hover { opacity:.62; }
+    .arcade-brand { font-size:12px; letter-spacing:.16em; font-weight:700; color:#777!important; }
+    .arcade-main { width:min(100%,1120px); min-height:calc(100vh - 90px); margin:0 auto; display:flex; flex-direction:column; align-items:center; justify-content:center; padding:24px 0 10px; }
+    .arcade-intro { text-align:center; margin:0 0 28px; }
+    .arcade-eyebrow { margin:0 0 9px; color:#777!important; font-size:11px; font-weight:700; letter-spacing:.18em; text-transform:uppercase; }
+    .arcade-intro h1 { margin:0; color:#121212!important; font-size:clamp(32px,5vw,54px); font-weight:550; letter-spacing:-.055em; line-height:1.03; }
+    .arcade-intro p:last-child { margin:12px auto 0; max-width:470px; color:#696969!important; font-size:15px; line-height:1.55; }
+    .laptop-scene { width:min(900px,100%); position:relative; padding-bottom:28px; }
+    .laptop-screen-frame { width:100%; aspect-ratio:16/10; padding:10px 10px 9px; position:relative; background:linear-gradient(145deg,#303033,#050505 26%,#171719 76%,#050505); border:1px solid #333; border-radius:23px 23px 13px 13px; box-shadow:0 18px 35px rgba(0,0,0,.17),0 2px 4px rgba(0,0,0,.16); }
+    .laptop-camera { position:absolute; width:4px; height:4px; top:4px; left:50%; transform:translateX(-50%); border-radius:50%; background:#48484b; z-index:4; }
+    .laptop-glass { width:100%; height:100%; overflow:hidden; position:relative; border-radius:12px 12px 5px 5px; background:#0e1620; }
+    .desktop-home { position:absolute; inset:0; overflow:auto; transform:translateY(105%); opacity:.2; transition:transform .74s cubic-bezier(.2,.78,.25,1),opacity .35s ease; background:radial-gradient(ellipse at 16% 12%,rgba(180,216,255,.95),transparent 44%),radial-gradient(ellipse at 82% 80%,rgba(198,187,255,.72),transparent 50%),linear-gradient(135deg,#e8f3ff,#f4f5ff 55%,#e8edfa); }
+    .laptop-scene.is-open .desktop-home { transform:translateY(0); opacity:1; }
+    .desktop-topbar { height:34px; padding:0 15px; display:flex; align-items:center; justify-content:space-between; background:rgba(255,255,255,.58); border-bottom:1px solid rgba(255,255,255,.72); color:#30323a; font-size:11px; backdrop-filter:blur(14px); }
+    .topbar-left { display:flex; align-items:center; gap:10px; }
+    .traffic-lights { display:flex; gap:5px; }
+    .traffic-lights i { display:block; width:8px; height:8px; border-radius:50%; background:#ff6259; }
+    .traffic-lights i:nth-child(2) { background:#ffc044; }
+    .traffic-lights i:nth-child(3) { background:#36c850; }
+    .topbar-brand { font-weight:700; letter-spacing:.02em; }
+    .desktop-clock { color:#484a51; font-variant-numeric:tabular-nums; }
+    .desktop-body { height:calc(100% - 34px); padding:clamp(18px,4vw,44px); display:flex; flex-direction:column; justify-content:center; align-items:center; overflow:auto; }
+    .desktop-title { width:min(100%,720px); margin:0 auto 18px; display:flex; align-items:end; justify-content:space-between; gap:16px; }
+    .desktop-title h2 { margin:0; font-size:clamp(20px,3vw,31px); line-height:1.1; letter-spacing:-.04em; color:#20222b!important; }
+    .desktop-title p { margin:7px 0 0; color:#555b69!important; font-size:clamp(11px,1.4vw,14px); }
+    .desktop-chip { flex:none; padding:7px 10px; border:1px solid rgba(255,255,255,.72); border-radius:999px; background:rgba(255,255,255,.52); color:#626675!important; font-size:10px; }
+    .game-grid { width:min(100%,720px); display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; }
+    .game-card { min-height:clamp(112px,16vw,164px); padding:clamp(12px,2vw,20px); border:1px solid rgba(255,255,255,.8); border-radius:17px; background:rgba(255,255,255,.61); box-shadow:0 8px 26px rgba(74,82,118,.08); color:#20222b!important; text-align:left; cursor:pointer; transition:transform .2s ease,background .2s ease,box-shadow .2s ease; backdrop-filter:blur(10px); }
+    .game-card:hover,.game-card:focus-visible { transform:translateY(-4px); background:rgba(255,255,255,.9); box-shadow:0 13px 30px rgba(74,82,118,.14); outline:none; }
+    .game-icon { width:clamp(36px,5vw,48px); height:clamp(36px,5vw,48px); display:grid; place-items:center; margin-bottom:clamp(12px,2vw,20px); border-radius:13px; background:linear-gradient(145deg,#fff,#e8eafa); font-size:clamp(20px,3vw,28px); }
+    .game-card strong { display:block; color:#20222b!important; font-size:clamp(12px,1.6vw,16px); }
+    .game-card small { display:block; margin-top:4px; color:#717584!important; font-size:clamp(10px,1.2vw,12px); }
+    .desktop-footer { width:min(100%,720px); margin:14px auto 0; display:flex; justify-content:space-between; gap:12px; color:#656b78; font-size:10px; }
+    .desktop-footer span { color:#656b78!important; }
+    .screen-cover { position:absolute; z-index:3; inset:0; width:100%; height:100%; display:flex; flex-direction:column; align-items:center; justify-content:center; border:0; color:white!important; text-align:center; cursor:pointer; background:radial-gradient(ellipse at 50% 40%,rgba(255,255,255,.11),transparent 36%),linear-gradient(145deg,#101115,#060607 70%,#17181c); transition:transform .78s cubic-bezier(.2,.78,.25,1),opacity .35s ease; }
+    .laptop-scene.is-open .screen-cover { transform:translateY(-102%); opacity:0; pointer-events:none; }
+    .cover-mark { width:68px; height:68px; display:grid; place-items:center; margin-bottom:18px; border:1px solid rgba(255,255,255,.28); border-radius:20px; color:#fff!important; font-size:26px; font-weight:600; letter-spacing:-.12em; padding-right:.12em; background:linear-gradient(145deg,rgba(255,255,255,.12),rgba(255,255,255,.02)); box-shadow:0 10px 40px rgba(0,0,0,.25); }
+    .cover-title { margin:0; color:white!important; font-size:clamp(21px,3.4vw,36px); font-weight:500; letter-spacing:-.04em; }
+    .cover-hint { margin:10px 0 0; color:rgba(255,255,255,.64)!important; font-size:12px; }
+    .laptop-chin { height:15px; position:absolute; left:0; right:0; bottom:-1px; display:grid; place-items:center; color:#76767a!important; font-size:7px; font-weight:600; letter-spacing:.12em; }
+    .laptop-base { width:108%; height:22px; position:absolute; left:-4%; bottom:5px; z-index:2; border-radius:0 0 48% 48% / 0 0 100% 100%; background:linear-gradient(180deg,#d5d5d8,#a6a6aa 44%,#d3d3d5 70%,#99999d); box-shadow:0 8px 13px rgba(0,0,0,.13); clip-path:polygon(0 0,100% 0,96% 77%,86% 100%,14% 100%,4% 77%); }
+    .laptop-base:before { content:""; width:17%; height:3px; position:absolute; top:0; left:41.5%; border-radius:0 0 5px 5px; background:linear-gradient(180deg,#8a8a8d,#bababe); }
+    .open-control { margin:4px auto 0; padding:8px 12px; border:1px solid #dedee1; border-radius:999px; background:#fff; color:#4d4d53!important; font-size:12px; cursor:pointer; transition:background .18s ease; }
+    .open-control:hover { background:#f0f0f2; }
+    .device-hint { margin:10px 0 0; color:#888!important; text-align:center; font-size:11px; }
+    .game-view { width:min(100%,720px); height:100%; min-height:0; display:flex; flex-direction:column; align-items:stretch; overflow:auto; }
+    .game-view[hidden],.game-panel[hidden] { display:none!important; }
+    .game-toolbar { display:flex; align-items:center; justify-content:space-between; margin-bottom:12px; }
+    .app-back { padding:7px 10px; border:1px solid rgba(255,255,255,.85); border-radius:999px; background:rgba(255,255,255,.6); color:#343844!important; font-size:11px; cursor:pointer; }
+    .app-title { margin:0; color:#272a34!important; font-size:17px; font-weight:650; letter-spacing:-.02em; }
+    .game-panel { width:100%; min-height:0; display:flex; align-items:center; justify-content:center; gap:clamp(12px,3vw,26px); padding:12px; border:1px solid rgba(255,255,255,.8); border-radius:16px; background:rgba(255,255,255,.66); }
+    .game-instructions { max-width:210px; color:#4e5260!important; font-size:12px; line-height:1.5; }
+    .game-instructions h3 { margin:0 0 6px; color:#222631!important; font-size:15px; }
+    .game-instructions p { margin:5px 0 12px; color:#5d6270!important; }
+    .score-pill { display:inline-flex; gap:6px; align-items:center; padding:6px 9px; border-radius:999px; background:#edf0f8; color:#454a59!important; font-size:11px; }
+    .primary-action { padding:8px 12px; border:0; border-radius:9px; background:#252832; color:#fff!important; font-size:11px; cursor:pointer; }
+    .snake-wrap { width:min(42vw,300px); flex:none; }
+    #snakeCanvas { display:block; width:100%; aspect-ratio:1; border-radius:12px; background:#111a22; box-shadow:0 5px 20px rgba(25,34,50,.14); }
+    .dpad { width:120px; margin:10px auto 0; display:grid; grid-template-columns:repeat(3,1fr); gap:4px; }
+    .dpad button { height:27px; border:1px solid #dcdee6; border-radius:7px; background:#fff; color:#303440!important; font-size:12px; cursor:pointer; touch-action:manipulation; }
+    .dpad button:nth-child(1) { grid-column:2; }
+    .dpad button:nth-child(2) { grid-column:1; grid-row:2; }
+    .dpad button:nth-child(3) { grid-column:2; grid-row:2; }
+    .dpad button:nth-child(4) { grid-column:3; grid-row:2; }
+    .memory-board { width:min(100%,380px); display:grid; grid-template-columns:repeat(4,1fr); gap:7px; }
+    .memory-card { aspect-ratio:1; display:grid; place-items:center; border:1px solid rgba(255,255,255,.9); border-radius:10px; background:linear-gradient(145deg,#fff,#e6eafa); color:#363b48!important; font-size:clamp(18px,3vw,30px); cursor:pointer; box-shadow:0 4px 12px rgba(60,70,100,.08); transition:transform .18s ease; }
+    .memory-card:hover { transform:translateY(-2px); }
+    .memory-card.matched { background:#dceee4; cursor:default; }
+    .reaction-box { width:min(100%,380px); min-height:170px; display:grid; place-items:center; border-radius:13px; background:#e9eefa; transition:background .2s ease; }
+    .reaction-box.waiting { background:#efc36e; }
+    .reaction-box.ready { background:#65bb85; }
+    .reaction-button { width:100%; min-height:170px; padding:20px; border:0; border-radius:13px; background:transparent; color:#303440!important; font-size:clamp(14px,2.2vw,20px); font-weight:600; cursor:pointer; }
+    .reaction-box.ready .reaction-button { color:#102c1a!important; }
+    @media (max-width:650px) {
+      #arcadeRoot { padding:16px 16px 28px; }
+      .arcade-main { min-height:calc(100vh - 72px); padding-top:24px; }
+      .arcade-intro { margin-bottom:24px; }
+      .laptop-scene { width:min(100%,540px); padding-bottom:20px; }
+      .laptop-screen-frame { padding:7px 7px 6px; border-radius:16px 16px 9px 9px; }
+      .laptop-glass { border-radius:9px 9px 4px 4px; }
+      .laptop-base { height:16px; bottom:4px; }
+      .laptop-chin { height:9px; font-size:5px; }
+      .desktop-topbar { height:25px; padding:0 8px; font-size:8px; }
+      .traffic-lights { gap:3px; }
+      .traffic-lights i { width:6px; height:6px; }
+      .desktop-body { height:calc(100% - 25px); padding:11px; }
+      .desktop-title { margin-bottom:10px; }
+      .desktop-chip { padding:5px 7px; font-size:8px; }
+      .game-grid { gap:7px; }
+      .game-card { min-height:100px; padding:10px; border-radius:12px; }
+      .game-icon { margin-bottom:9px; border-radius:10px; }
+      .desktop-footer { margin-top:8px; font-size:8px; }
+      .cover-mark { width:48px; height:48px; margin-bottom:11px; border-radius:15px; font-size:19px; }
+      .cover-title { font-size:clamp(17px,5vw,25px); }
+      .cover-hint { max-width:220px; margin-top:8px; font-size:10px; }
+      .game-panel { flex-direction:column; gap:9px; padding:9px; }
+      .game-instructions { width:100%; max-width:none; display:flex; align-items:center; justify-content:space-between; gap:8px; font-size:10px; }
+      .game-instructions h3 { margin:0; font-size:12px; }
+      .game-instructions p { display:none; }
+      .snake-wrap { width:min(47vw,180px); }
+      .dpad { width:105px; margin:6px auto 0; }
+      .dpad button { height:23px; }
+      .memory-board { width:min(100%,270px); }
+      .reaction-box,.reaction-button { min-height:110px; }
+    }
+    @media (prefers-reduced-motion:reduce) { *,*::before,*::after { scroll-behavior:auto!important; transition-duration:.01ms!important; animation-duration:.01ms!important; } }
+  </style>
+</head>
+<body class="arcade-page">
+  <div id="arcadeRoot">
+    <header class="arcade-header">
+      <a class="arcade-back" href="index.html"><span aria-hidden="true">←</span><span>Voltar ao site</span></a>
+      <span class="arcade-brand">GJ / ARCADE</span>
+    </header>
+    <main class="arcade-main">
+      <section class="arcade-intro">
+        <p class="arcade-eyebrow">Um intervalo divertido</p>
+        <h1>GJ Arcade</h1>
+        <p>Abra o MacBook, escolha um jogo e faça uma pausa.</p>
+      </section>
+      <section class="laptop-scene" id="laptop" aria-label="MacBook interativo com jogos">
+        <div class="laptop-screen-frame">
+          <span class="laptop-camera" aria-hidden="true"></span>
+          <div class="laptop-glass">
+            <div class="desktop-home" id="desktopHome">
+              <div class="desktop-topbar">
+                <div class="topbar-left"><span class="traffic-lights"><i></i><i></i><i></i></span><span class="topbar-brand">GJ Arcade</span></div>
+                <time class="desktop-clock" id="clock"></time>
+              </div>
+              <div class="desktop-body">
+                <div class="desktop-title">
+                  <div><h2>Escolha seu jogo</h2><p>Uma pausa rápida, direto no navegador.</p></div>
+                  <span class="desktop-chip">3 jogos</span>
+                </div>
+                <div class="game-grid" id="gameGrid">
+                  <button class="game-card" type="button" data-game="snake"><span class="game-icon">🐍</span><strong>Snake</strong><small>Clássico · setas ou WASD</small></button>
+                  <button class="game-card" type="button" data-game="memory"><span class="game-icon">🧠</span><strong>Memória</strong><small>Encontre os pares</small></button>
+                  <button class="game-card" type="button" data-game="reaction"><span class="game-icon">⚡</span><strong>Reflexo</strong><small>Teste sua velocidade</small></button>
+                </div>
+                <div class="game-view" id="gameView" hidden>
+                  <div class="game-toolbar"><button class="app-back" type="button" id="appBack">← Todos os jogos</button><h3 class="app-title" id="appTitle">Snake</h3><span style="width:84px" aria-hidden="true"></span></div>
+                  <div class="game-panel" id="snakePanel" hidden>
+                    <div class="snake-wrap"><canvas id="snakeCanvas" width="320" height="320" aria-label="Tabuleiro do Snake"></canvas><div class="dpad" aria-label="Controles do Snake"><button type="button" data-dir="up" aria-label="Cima">↑</button><button type="button" data-dir="left" aria-label="Esquerda">←</button><button type="button" data-dir="down" aria-label="Baixo">↓</button><button type="button" data-dir="right" aria-label="Direita">→</button></div></div>
+                    <div class="game-instructions"><div><h3>Snake</h3><p>Coma as frutas, cresça e não bata nas paredes ou em si mesmo.</p><span class="score-pill">Pontos <b id="snakeScore">0</b></span></div><button class="primary-action" id="snakeStart" type="button">Começar</button></div>
+                  </div>
+                  <div class="game-panel" id="memoryPanel" hidden>
+                    <div class="memory-board" id="memoryBoard"></div>
+                    <div class="game-instructions"><div><h3>Memória</h3><p>Vire duas cartas e encontre os quatro pares.</p><span class="score-pill">Jogadas <b id="memoryMoves">0</b></span></div><button class="primary-action" id="memoryRestart" type="button">Reiniciar</button></div>
+                  </div>
+                  <div class="game-panel" id="reactionPanel" hidden>
+                    <div class="reaction-box" id="reactionBox"><button class="reaction-button" id="reactionButton" type="button">Toque para começar</button></div>
+                    <div class="game-instructions"><div><h3>Reflexo</h3><p>Espere a tela ficar verde e clique o mais rápido possível.</p><span class="score-pill" id="reactionResult">Seu recorde: —</span></div></div>
+                  </div>
+                </div>
+                <div class="desktop-footer" id="desktopFooter"><span>Feito para uma pausa ☕</span><span>GJ Arcade · 2026</span></div>
+              </div>
+            </div>
+            <button class="screen-cover" id="screenCover" type="button" aria-label="Abrir o MacBook">
+              <span class="cover-mark">GJ</span><span class="cover-title">Um pequeno intervalo?</span><span class="cover-hint">Passe o cursor ou toque para abrir</span>
+            </button>
+            <div class="laptop-chin" aria-hidden="true">GJ</div>
+          </div>
+        </div>
+        <div class="laptop-base" aria-hidden="true"></div>
+      </section>
+      <button class="open-control" id="openControl" type="button">Abrir a tela</button>
+      <p class="device-hint">No computador, passe o cursor. No celular, toque no MacBook.</p>
+    </main>
+  </div>
+  <script>
+    (function(){
+      var laptop=document.getElementById('laptop');
+      var cover=document.getElementById('screenCover');
+      var openControl=document.getElementById('openControl');
+      var pinned=false;
+      laptop.addEventListener('pointerenter',function(e){if(e.pointerType!=='touch') laptop.classList.add('is-open');});
+      laptop.addEventListener('pointerleave',function(){if(!pinned) laptop.classList.remove('is-open');});
+      cover.addEventListener('click',function(){pinned=true;laptop.classList.add('is-open');});
+      openControl.addEventListener('click',function(){pinned=!pinned;laptop.classList.toggle('is-open',pinned);openControl.textContent=pinned?'Fechar a tela':'Abrir a tela';});
+      document.addEventListener('keydown',function(e){if(e.key==='Escape'){pinned=false;laptop.classList.remove('is-open');openControl.textContent='Abrir a tela';closeGame();}});
+      var clock=document.getElementById('clock');
+      function updateClock(){clock.textContent=new Intl.DateTimeFormat('pt-BR',{weekday:'short',hour:'2-digit',minute:'2-digit'}).format(new Date());}
+      updateClock();setInterval(updateClock,30000);
+
+      var gameGrid=document.getElementById('gameGrid'), gameView=document.getElementById('gameView'), desktopFooter=document.getElementById('desktopFooter'), appTitle=document.getElementById('appTitle'), appBack=document.getElementById('appBack');
+      var panels={snake:document.getElementById('snakePanel'),memory:document.getElementById('memoryPanel'),reaction:document.getElementById('reactionPanel')};
+      function closeGame(){Object.keys(panels).forEach(function(k){panels[k].hidden=true;});gameView.hidden=true;gameGrid.hidden=false;desktopFooter.hidden=false;stopSnake();clearReaction();}
+      function openGame(name){Object.keys(panels).forEach(function(k){panels[k].hidden=k!==name;});gameGrid.hidden=true;desktopFooter.hidden=true;gameView.hidden=false;appTitle.textContent=name==='snake'?'Snake':name==='memory'?'Memória':'Reflexo';if(name==='snake'){resetSnake();}if(name==='memory'){resetMemory();}}
+      gameGrid.addEventListener('click',function(e){var card=e.target.closest('[data-game]');if(card)openGame(card.dataset.game);});
+      appBack.addEventListener('click',closeGame);
+
+      var canvas=document.getElementById('snakeCanvas'),ctx=canvas.getContext('2d'),scoreEl=document.getElementById('snakeScore'),snakeTimer=null,snake=[],food={x:14,y:10},dir={x:1,y:0},nextDir={x:1,y:0},score=0,running=false;
+      function randomFood(){var p;do{p={x:Math.floor(Math.random()*20),y:Math.floor(Math.random()*20)}}while(snake.some(function(s){return s.x===p.x&&s.y===p.y}));return p;}
+      function drawSnake(){var cell=16;ctx.clearRect(0,0,320,320);ctx.fillStyle='#111a22';ctx.fillRect(0,0,320,320);ctx.strokeStyle='rgba(255,255,255,.035)';ctx.lineWidth=1;for(var i=0;i<=20;i++){ctx.beginPath();ctx.moveTo(i*cell,0);ctx.lineTo(i*cell,320);ctx.stroke();ctx.beginPath();ctx.moveTo(0,i*cell);ctx.lineTo(320,i*cell);ctx.stroke();}ctx.fillStyle='#ff9c6e';ctx.beginPath();ctx.arc(food.x*cell+8,food.y*cell+8,5,0,Math.PI*2);ctx.fill();snake.forEach(function(s,i){ctx.fillStyle=i===0?'#c3e9d1':'#79c99b';ctx.beginPath();ctx.roundRect(s.x*cell+1,s.y*cell+1,14,14,4);ctx.fill();});if(!running){ctx.fillStyle='rgba(8,13,18,.45)';ctx.fillRect(0,0,320,320);ctx.fillStyle='#fff';ctx.font='600 16px system-ui';ctx.textAlign='center';ctx.fillText(score>0?'Fim de jogo':'Pronto?',160,153);ctx.font='12px system-ui';ctx.fillStyle='rgba(255,255,255,.75)';ctx.fillText(score>0?'Toque em Começar para jogar de novo':'Toque em Começar',160,176);}}
+      function resetSnake(){stopSnake();snake=[{x:8,y:10},{x:7,y:10},{x:6,y:10}];dir={x:1,y:0};nextDir={x:1,y:0};score=0;scoreEl.textContent='0';food=randomFood();drawSnake();}
+      function stopSnake(){if(snakeTimer){clearInterval(snakeTimer);snakeTimer=null;}running=false;}
+      function snakeStep(){dir=nextDir;var head={x:snake[0].x+dir.x,y:snake[0].y+dir.y};if(head.x<0||head.x>=20||head.y<0||head.y>=20||snake.some(function(s,i){return i>0&&s.x===head.x&&s.y===head.y})){stopSnake();drawSnake();return;}snake.unshift(head);if(head.x===food.x&&head.y===food.y){score++;scoreEl.textContent=String(score);food=randomFood();}else snake.pop();drawSnake();}
+      function setDirection(name){var map={up:{x:0,y:-1},down:{x:0,y:1},left:{x:-1,y:0},right:{x:1,y:0}};var d=map[name];if(d&&!(d.x===-dir.x&&d.y===-dir.y))nextDir=d;}
+      document.getElementById('snakeStart').addEventListener('click',function(){resetSnake();running=true;drawSnake();snakeTimer=setInterval(snakeStep,115);});
+      document.querySelector('.dpad').addEventListener('click',function(e){var b=e.target.closest('[data-dir]');if(b)setDirection(b.dataset.dir);});
+      document.addEventListener('keydown',function(e){if(panels.snake.hidden)return;var k=e.key.toLowerCase(),map={arrowup:'up',w:'up',arrowdown:'down',s:'down',arrowleft:'left',a:'left',arrowright:'right',d:'right'};if(map[k]){e.preventDefault();setDirection(map[k]);}});
+      drawSnake();
+
+      var memoryBoard=document.getElementById('memoryBoard'),memoryMovesEl=document.getElementById('memoryMoves'),memoryMoves=0,flipped=[],matched=0,memoryLock=false;
+      function resetMemory(){memoryMoves=0;matched=0;flipped=[];memoryLock=false;memoryMovesEl.textContent='0';var faces=['🍓','🌙','🐳','🍀','🍓','🌙','🐳','🍀'].sort(function(){return Math.random()-.5});memoryBoard.innerHTML='';faces.forEach(function(face,i){var b=document.createElement('button');b.type='button';b.className='memory-card';b.dataset.face=face;b.dataset.index=String(i);b.setAttribute('aria-label','Carta fechada');b.textContent='?';memoryBoard.appendChild(b);});}
+      memoryBoard.addEventListener('click',function(e){var b=e.target.closest('.memory-card');if(!b||memoryLock||b.classList.contains('matched')||flipped.indexOf(b)>=0)return;b.textContent=b.dataset.face;b.setAttribute('aria-label','Carta '+b.dataset.face);flipped.push(b);if(flipped.length===2){memoryMoves++;memoryMovesEl.textContent=String(memoryMoves);if(flipped[0].dataset.face===flipped[1].dataset.face){flipped.forEach(function(c){c.classList.add('matched');});matched+=2;flipped=[];if(matched===8)setTimeout(function(){window.alert('Parabéns! Você encontrou todos os pares em '+memoryMoves+' jogadas.');},250);}else{memoryLock=true;setTimeout(function(){flipped.forEach(function(c){c.textContent='?';c.setAttribute('aria-label','Carta fechada');});flipped=[];memoryLock=false;},700);}}});
+      document.getElementById('memoryRestart').addEventListener('click',resetMemory);
+
+      var reactionBox=document.getElementById('reactionBox'),reactionButton=document.getElementById('reactionButton'),reactionResult=document.getElementById('reactionResult'),reactionTimer=null,reactionStart=0,reactionState='idle',best=null;
+      function clearReaction(){if(reactionTimer){clearTimeout(reactionTimer);reactionTimer=null;}reactionState='idle';reactionBox.classList.remove('waiting','ready');reactionButton.textContent='Toque para começar';}
+      reactionButton.addEventListener('click',function(){if(reactionState==='idle'){reactionState='waiting';reactionBox.classList.add('waiting');reactionButton.textContent='Espere o verde…';reactionTimer=setTimeout(function(){reactionState='ready';reactionStart=performance.now();reactionBox.classList.remove('waiting');reactionBox.classList.add('ready');reactionButton.textContent='AGORA!';},900+Math.random()*2100);}else if(reactionState==='waiting'){if(reactionTimer)clearTimeout(reactionTimer);reactionTimer=null;reactionState='idle';reactionBox.classList.remove('waiting');reactionButton.textContent='Queimou a largada — tente de novo';setTimeout(function(){if(reactionState==='idle')reactionButton.textContent='Toque para começar';},1000);}else if(reactionState==='ready'){var ms=Math.round(performance.now()-reactionStart);best=best===null?ms:Math.min(best,ms);reactionResult.textContent=''+ms+' ms · melhor '+best+' ms';reactionState='idle';reactionBox.classList.remove('ready');reactionButton.textContent='Toque para jogar de novo';}});
+    })();
+  </script>
+</body>
+</html>
