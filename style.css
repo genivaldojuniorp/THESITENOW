@@ -265,3 +265,21 @@ html.intro-enabled .site-intro {
 .home-email .ml-embedded input { width: 100% !important; min-height: 44px; padding: 11px 13px !important; border: 1px solid var(--site-line) !important; border-radius: 12px !important; background: #fff !important; color: #000 !important; font: inherit !important; }
 .home-email .ml-embedded button { min-height: 44px; border: 1px solid #000 !important; border-radius: 12px !important; background: #000 !important; color: #fff !important; font: inherit !important; }
 .home-email .ml-embedded button * { color: #fff !important; }
+
+
+/* Compact newsletter, matching the original homepage field. */
+.home-email { display: block; margin-top: 12px; }
+.home-email .ml-embedded { width: 100% !important; max-width: none !important; }
+.home-email .ml-form-embedWrapper.embedForm { width: 100% !important; max-width: none !important; border: 0 !important; border-radius: 0 !important; background: transparent !important; box-shadow: none !important; }
+.home-email .ml-form-embedBody { padding: 0 !important; background: transparent !important; }
+.home-email .ml-form-embedContent { display: none !important; }
+.home-email .ml-block-form { display: grid !important; grid-template-columns: minmax(0, 1fr) 46px !important; align-items: start !important; gap: 0 !important; margin: 0 !important; }
+.home-email .ml-form-formContent { display: contents !important; }
+.home-email .ml-form-fieldRow, .home-email .ml-field-group { min-width: 0 !important; margin: 0 !important; }
+.home-email .ml-form-fieldRow { grid-column: 1 !important; grid-row: 1 !important; }
+.home-email .ml-form-embedSubmit { grid-column: 2 !important; grid-row: 1 !important; margin: 0 !important; }
+.home-email .ml-form-embedSubmit .primary { width: 46px !important; height: 42px !important; min-height: 42px !important; padding: 0 !important; border: 1px solid var(--site-line) !important; border-radius: 0 12px 12px 0 !important; background: #fff !important; color: transparent !important; font-size: 0 !important; box-shadow: none !important; }
+.home-email .ml-form-embedSubmit .primary::after { content: "→"; color: #000 !important; font: 16px/1 var(--site-font) !important; }
+.home-email input[type="email"] { width: 100% !important; height: 42px !important; min-height: 42px !important; padding: 10px 13px !important; border: 1px solid var(--site-line) !important; border-right: 0 !important; border-radius: 12px 0 0 12px !important; background: #fff !important; color: #000 !important; font: inherit !important; box-shadow: none !important; }
+.home-email .ml-form-recaptcha { grid-column: 1 / -1 !important; grid-row: 2 !important; margin: 9px 0 0 !important; transform: scale(.78); transform-origin: left top; }
+.home-email .ml-form-embedSubmitLoad { display: none !important; }
