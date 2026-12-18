@@ -302,3 +302,9 @@ html.intro-enabled .site-intro {
 #mlb2-50107456 .ml-form-embedSubmit button.primary span { display: none !important; }
 #mlb2-50107456 .g-recaptcha { grid-column: 1 / -1 !important; grid-row: 2 !important; margin: 10px 0 0 !important; transform: scale(.78); transform-origin: top left; }
 #mlb2-50107456 .ml-form-successBody, #mlb2-50107456 .ml-form-errorBody { grid-column: 1 / -1 !important; }
+
+/* Final compact MailerLite control: explicit colors prevent provider defaults from leaking through. */
+#mlb2-50107456 .ml-form-embedSubmit button.primary, #mlb2-50107456 .ml-form-embedSubmit button.primary:hover, #mlb2-50107456 .ml-form-embedSubmit button.primary:focus { width: 46px !important; height: 42px !important; min-height: 42px !important; padding: 0 !important; border: 1px solid #d9d9d9 !important; border-radius: 0 12px 12px 0 !important; background: #fff !important; background-color: #fff !important; color: transparent !important; font-size: 0 !important; line-height: 0 !important; box-shadow: none !important; }
+#mlb2-50107456 input[type=email] { width: 100% !important; height: 42px !important; padding: 0 12px !important; border: 1px solid #d9d9d9 !important; border-right: 0 !important; border-radius: 12px 0 0 12px !important; background: #fff !important; background-color: #fff !important; color: #000 !important; font: 14px Arial, sans-serif !important; box-shadow: none !important; }
+#mlb2-50107456 .ml-form-embedSubmit button.primary::after { content: '→' !important; display: block !important; color: #000 !important; font: 16px/1 Arial, sans-serif !important; }
+#mlb2-50107456 .ml-form-embedSubmit button.primary span { display: none !important; }
