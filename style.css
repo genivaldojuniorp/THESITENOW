@@ -16,6 +16,3 @@ html.intro-enabled .site-intro{position:fixed;inset:0;z-index:9999;display:grid;
 #mlb2-50107456 input[type=email]{width:100%!important;height:42px!important;padding:0 12px!important;border:1px solid #d9d9d9!important;border-right:0!important;border-radius:12px 0 0 12px!important;background:#fff!important;background-color:#fff!important;color:#000!important;font:14px Arial,sans-serif!important;box-shadow:none!important}
 #mlb2-50107456 .ml-form-embedSubmit button.primary:after{content:'→'!important;display:block!important;color:#000!important;font:16px/1 Arial,sans-serif!important}
 #mlb2-50107456 .ml-form-embedSubmit button.primary span{display:none!important}
-#mlb2-50107456 .ml-form-title,#mlb2-50107456 .ml-form-description{display:none!important}
-#mlb2-50107456{max-width:100%!important}
-#mlb2-50107456 .ml-form-embedWrapper{padding:0!important;margin:0!important;max-width:100%!important}
