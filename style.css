@@ -137,3 +137,20 @@ html.intro-enabled .site-intro {
 
 /* Reduce the signature for a quieter entrance. */
 .site-intro-mark { width: min(108px, 30vw); }
+/* Compact MailerLite form, matched to the original email field. */
+#mlb2-50107456.ml-form-embedContainer{display:block!important;width:100%!important;margin:0!important}
+#mlb2-50107456 .ml-form-align-center{display:block!important;text-align:left!important}
+#mlb2-50107456 .ml-form-embedWrapper,#mlb2-50107456 .ml-form-embedWrapper.embedForm{display:block!important;max-width:none!important;width:100%!important;margin:0!important;padding:0!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important}
+#mlb2-50107456 .ml-form-embedBody,#mlb2-50107456 .ml-form-successBody{padding:0!important}
+#mlb2-50107456 .ml-form-embedContent{display:none!important;margin:0!important}
+#mlb2-50107456 .ml-form-embedBody form{display:flex!important;flex-wrap:wrap!important;align-items:flex-start!important;gap:0!important;width:100%!important;margin:0!important}
+#mlb2-50107456 .ml-form-formContent{float:none!important;flex:1 1 calc(100% - 46px)!important;width:calc(100% - 46px)!important;min-width:0!important;margin:0!important}
+#mlb2-50107456 .ml-form-fieldRow{width:100%!important;margin:0!important}
+#mlb2-50107456 .ml-form-fieldRow input[type=email]{display:block!important;width:100%!important;height:44px!important;min-height:44px!important;margin:0!important;padding:0 13px!important;border:1px solid #d9d9d9!important;border-right:0!important;border-radius:12px 0 0 12px!important;background:#fff!important;color:#000!important;font:14px var(--site-font)!important;box-sizing:border-box!important;box-shadow:none!important}
+#mlb2-50107456 .ml-form-embedSubmit{display:block!important;flex:0 0 46px!important;width:46px!important;margin:0!important;padding:0!important}
+#mlb2-50107456 .ml-form-embedSubmit button.primary,#mlb2-50107456 .ml-form-embedSubmit button.primary:hover,#mlb2-50107456 .ml-form-embedSubmit button.primary:focus{display:flex!important;align-items:center!important;justify-content:center!important;width:46px!important;height:44px!important;min-height:44px!important;margin:0!important;padding:0!important;border:1px solid #d9d9d9!important;border-radius:0 12px 12px 0!important;background:#fff!important;color:transparent!important;font-size:0!important;line-height:0!important;box-shadow:none!important}
+#mlb2-50107456 .ml-form-embedSubmit button.primary:after{content:'→'!important;color:#000!important;font:16px/1 var(--site-font)!important}
+#mlb2-50107456 .ml-form-embedSubmit button.primary span{display:none!important}
+#mlb2-50107456 .ml-form-recaptcha{display:none!important;flex:0 0 100%!important;width:100%!important;order:3!important;margin:12px 0 0!important}
+#mlb2-50107456.show-captcha .ml-form-recaptcha{display:block!important}
+#mlb2-50107456 .ml-form-embedSubmit{order:2!important}
