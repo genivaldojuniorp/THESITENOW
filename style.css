@@ -154,3 +154,15 @@ html.intro-enabled .site-intro {
 #mlb2-50107456 .ml-form-recaptcha{display:none!important;flex:0 0 100%!important;width:100%!important;order:3!important;margin:12px 0 0!important}
 #mlb2-50107456.show-captcha .ml-form-recaptcha{display:block!important}
 #mlb2-50107456 .ml-form-embedSubmit{order:2!important}
+
+/* TEMP END */
+/* Match the newsletter to the menu width. */
+.home-email, .home-email .ml-embedded, #mlb2-50107456 { width: 100% !important; }
+#mlb2-50107456 .ml-form-align-center, #mlb2-50107456 .ml-form-embedWrapper { width:100%!important; max-width:none!important; }
+#mlb2-50107456 .ml-form-embedWrapper { display:block!important; }
+#mlb2-50107456 .ml-block-form { display:flex!important; align-items:stretch!important; width:100%!important; }
+#mlb2-50107456 .ml-form-formContent { flex:1 1 0%!important; width:0!important; min-width:0!important; }
+#mlb2-50107456 .ml-form-fieldRow, #mlb2-50107456 .ml-field-group { width:100%!important; max-width:none!important; }
+#mlb2-50107456 .ml-form-fieldRow input[type=email] { width:100%!important; height:46px!important; min-height:46px!important; }
+#mlb2-50107456 .ml-form-embedSubmit { flex:0 0 100px!important; width:100px!important; min-width:100px!important; max-width:100px!important; }
+#mlb2-50107456 .ml-form-embedSubmit button.primary { width:100%!important; min-width:100%!important; height:46px!important; min-height:46px!important; }
