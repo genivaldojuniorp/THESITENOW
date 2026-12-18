@@ -131,3 +131,9 @@ html.intro-enabled .site-intro {
   78% { opacity: 1; transform: translateY(8px); }
   100% { opacity: 1; transform: translateY(0); }
 }
+
+/* Keep the handwritten mark compact and optically centered. */
+.site-intro-mark { width: min(154px, 42vw); height: auto; aspect-ratio: 730 / 770; font-size: 0; line-height: 0; letter-spacing: 0; padding: 0; }
+
+/* Reduce the signature for a quieter entrance. */
+.site-intro-mark { width: min(108px, 30vw); }
