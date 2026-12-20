@@ -226,3 +226,42 @@ html body #mlb2-50107456.ml-form-embedContainer .ml-form-embedWrapper .ml-form-e
 html body #mlb2-50107456.ml-form-embedContainer .ml-form-embedWrapper .ml-form-embedBody .ml-form-recaptcha .g-recaptcha { max-width:100%!important; }
 html body #mlb2-50107456.ml-form-embedContainer .ml-form-embedWrapper .ml-form-embedBody .ml-form-recaptcha { display:none!important; }
 html body #mlb2-50107456.ml-form-embedContainer.show-captcha .ml-form-embedWrapper .ml-form-embedBody .ml-form-recaptcha { display:block!important; }
+
+
+/* Center the homepage and place navigation behind View more. */
+html:has(body.home-page) { background:#f7f8fa !important; }
+body.home-page { display:block !important; min-height:100vh; padding:0 24px 48px !important; color:#303b48 !important; background:#f7f8fa !important; }
+body.home-page .home-layout { display:block !important; width:min(100%,920px) !important; margin:0 auto !important; padding:clamp(120px,13vh,176px) 0 0 !important; text-align:center; }
+body.home-page .home-heading { max-width:900px; margin:0 auto 40px; }
+body.home-page .home-heading h1 { margin:0 0 18px; color:#315d87 !important; font:italic 600 clamp(34px,4.5vw,52px)/1.16 Georgia,'Times New Roman',serif; letter-spacing:-.025em; }
+body.home-page .home-heading p { max-width:780px; margin:0 auto; color:#303b48 !important; font-size:clamp(18px,2.1vw,24px); line-height:1.5; }
+body.home-page .home-heading a, body.home-page .home-footer a { color:#315d87 !important; }
+body.home-page .home-portrait { display:block !important; width:min(100%,832px) !important; height:auto !important; aspect-ratio:4/3; margin:0 auto !important; overflow:hidden; border-radius:24px; background:#d8e7f6; box-shadow:none; }
+body.home-page .home-portrait img { display:block !important; width:100% !important; height:100% !important; min-height:0 !important; aspect-ratio:4/3; object-fit:cover !important; object-position:center !important; border-radius:0 !important; }
+body.home-page .home-actions { display:flex; align-items:center; justify-content:center; flex-wrap:wrap; gap:22px 48px; margin:28px auto 0; }
+body.home-page .home-socials { display:flex; align-items:center; justify-content:center; flex-wrap:wrap; gap:12px 22px; }
+body.home-page .home-socials a { color:#315d87 !important; text-decoration:none; font-size:18px; line-height:1.5; }
+body.home-page .home-view-more { display:inline-flex; align-items:center; gap:12px; padding:4px 0; border:0; background:transparent !important; color:#315d87 !important; font:italic 600 30px/1.2 Georgia,'Times New Roman',serif; cursor:pointer; }
+body.home-page .home-view-more span:last-child { color:#315d87 !important; font:400 32px/1 Arial,sans-serif; }
+body.home-page .home-subscribe { width:min(100%,560px); margin:34px auto 0; color:#52677e !important; font-size:14px; }
+body.home-page .home-subscribe p { margin:0; }
+body.home-page .home-email { margin-top:12px; text-align:left; }
+body.home-page .home-footer { margin-top:48px; color:#52677e !important; font-size:15px; }
+body.home-page .home-footer p { margin:8px 0; }
+body.home-page .home-menu-overlay[hidden] { display:none !important; }
+body.home-page .home-menu-overlay:not([hidden]) { position:fixed; z-index:1000; inset:0; display:grid; place-items:center; padding:24px; background:rgba(231,238,246,.78); -webkit-backdrop-filter:blur(14px); backdrop-filter:blur(14px); }
+body.home-page .home-menu { display:grid; gap:8px; width:min(100%,520px); margin:0; padding:clamp(28px,6vw,56px); border:1px solid rgba(25,50,77,.12); border-radius:24px; background:#fff !important; box-shadow:0 24px 80px rgba(35,68,103,.14); }
+body.home-page .home-menu a { display:block; padding:10px 0; border:0 !important; color:#315d87 !important; text-align:center; text-decoration:none; font:italic 600 clamp(30px,6vw,44px)/1.25 Georgia,'Times New Roman',serif; }
+body.home-page .home-menu-close { justify-self:center; margin-top:14px; padding:8px 12px; border:0; background:transparent !important; color:#52677e !important; cursor:pointer; }
+body.home-page #mlb2-50107456 .ml-form-embedSubmit button.primary { background:#3d6f9f !important; color:#fff !important; }
+@media(max-width:760px) {
+  body.home-page { padding:0 20px 32px !important; }
+  body.home-page .home-layout { width:min(100%,600px) !important; padding-top:112px !important; }
+  body.home-page .home-heading { margin-bottom:28px; }
+  body.home-page .home-portrait { border-radius:20px; }
+  body.home-page .home-actions { gap:18px 28px; margin-top:22px; }
+  body.home-page .home-socials { gap:10px 14px; }
+  body.home-page .home-socials a { font-size:15px; }
+  body.home-page .home-view-more { font-size:25px; }
+  body.home-page .home-footer { margin-top:36px; font-size:13px; }
+}
