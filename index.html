@@ -20,7 +20,7 @@
   <div class="site-intro" aria-hidden="true">
     <svg class="site-intro-mark" viewBox="95 415 730 770" role="img" aria-label="Assinatura GJ"><image href="images/g.png" x="0" y="0" width="1080" height="1350" /></svg>
   </div>
-  <nav class="language-switcher language-switcher-top" aria-label="Idioma">
+  <nav class="language-switcher language-switcher-top" style="display:none" aria-label="Idioma">
     <button type="button" data-language="en" aria-pressed="true">EN</button>
     <button type="button" data-language="pt" aria-pressed="false">PT</button>
   </nav>
@@ -44,7 +44,8 @@
     <section class="home-subscribe"><p data-i18n="home.subscribe">Subscribe to my newsletter.</p><div class="home-email"><div class="ml-embedded" data-form="blrL6R"></div></div></section>
     <footer class="home-footer"><p data-i18n="home.copyright">Copyright 2025 · Made by Genivaldo Junior</p><p><a href="#" data-i18n="home.contact">Contact</a> :: <a href="Privacy.html" data-i18n="home.privacy">Privacy</a> :: <a href="#" data-i18n="home.terms">Terms</a></p></footer>
   </main>
-  <section class="home-menu-overlay" id="home-menu-panel" role="dialog" aria-modal="true" aria-label="Additional navigation" hidden><nav class="home-menu" aria-label="More pages"><a href="daily.html" data-i18n="nav.daily">Daily</a><a href="projects.html" data-i18n="nav.things">Projects</a><a href="writing.html" data-i18n="nav.writing">Writing</a><a href="sobre.html" data-i18n="home.about">About me</a><button class="home-menu-close" id="home-menu-close" type="button"><span data-i18n="home.closeMenu">Close menu</span> <span aria-hidden="true">×</span></button></nav></section>
+  <section class="home-menu-overlay" id="home-menu-panel" role="dialog" aria-modal="true" aria-label="Additional navigation" hidden><nav class="home-menu" aria-label="More pages">
+      <div class="language-switcher language-switcher-menu" aria-label="Idioma"><button type="button" data-language="en" aria-pressed="false">EN</button><button type="button" data-language="pt" aria-pressed="true">PT</button></div><a href="daily.html" data-i18n="nav.daily">Daily</a><a href="projects.html" data-i18n="nav.things">Projects</a><a href="writing.html" data-i18n="nav.writing">Writing</a><a href="sobre.html" data-i18n="home.about">About me</a><button class="home-menu-close" id="home-menu-close" type="button"><span data-i18n="home.closeMenu">Close menu</span> <span aria-hidden="true">×</span></button></nav></section>
   <script>const siteIntro=document.querySelector('.site-intro');if(siteIntro&&document.documentElement.classList.contains('intro-enabled')){window.setTimeout(()=>{siteIntro.classList.add('is-leaving');window.setTimeout(()=>document.documentElement.classList.remove('intro-enabled'),420)},680)}const viewMoreButton=document.getElementById('home-view-more');const homeMenuPanel=document.getElementById('home-menu-panel');const closeMenuButton=document.getElementById('home-menu-close');function setHomeMenuOpen(open){homeMenuPanel.hidden=!open;viewMoreButton.setAttribute('aria-expanded',String(open));document.body.classList.toggle('home-menu-open',open);if(open)closeMenuButton.focus();else viewMoreButton.focus()}viewMoreButton.addEventListener('click',()=>setHomeMenuOpen(homeMenuPanel.hidden));closeMenuButton.addEventListener('click',()=>setHomeMenuOpen(false));homeMenuPanel.addEventListener('click',event=>{if(event.target===homeMenuPanel)setHomeMenuOpen(false)});document.addEventListener('keydown',event=>{if(event.key==='Escape'&&!homeMenuPanel.hidden)setHomeMenuOpen(false)});</script>
 </body>
 </html>
