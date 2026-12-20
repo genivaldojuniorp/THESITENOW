@@ -3,9 +3,12 @@
   const translations = {
     en: {
       'nav.back': '← Home', 'nav.index': '← Home', 'nav.daily': 'Daily', 'nav.things': 'Things', 'nav.writing': 'Writing',
+      'home.heading': "Hello — I'm <strong>Genivaldo Junior</strong>",
+      'home.tagline': 'Software engineering student in Brazil. Design and tech lover, creating content and sharing knowledge over the internet. Find out a little more <a href="sobre.html">about me</a>.',
+      'home.viewMore': 'View more', 'home.closeMenu': 'Close menu', 'home.about': 'About me',
       'home.intro': "Hello — I'm <strong>Genivaldo Junior</strong>, a software engineering student in Brazil.",
       'home.description': 'Design and tech lover, creating content and sharing knowledge over the internet. Find out a little more <a href="sobre.html" class="underline text-black-500 hover:text-gray-500">about me</a>.',
-      'home.subscribe': 'Subscribe below, and join me on', 'home.email': 'Enter your email', 'home.copyright': 'Copyright 2025 · Made by Genivaldo Junior',
+      'home.subscribe': 'Subscribe to my newsletter.', 'home.email': 'Enter your email', 'home.copyright': 'Copyright 2025 · Made by Genivaldo Junior',
       'home.contact': 'Contact', 'home.privacy': 'Privacy', 'home.terms': 'Terms',
       'about.title': 'About', 'about.subtitle': 'A little more about who I am.',
       'about.bio1': 'I’m a developer with a deep enthusiasm for crafting digital experiences that are as intuitive as they are impactful. My focus lies in web and iOS development, always aiming to create products that feel smooth, functional, and genuinely enjoyable to use.',
@@ -19,9 +22,12 @@
     },
     pt: {
       'nav.back': '← Início', 'nav.index': '← Início', 'nav.daily': 'Diário', 'nav.things': 'Projetos', 'nav.writing': 'Textos',
+      'home.heading': 'Olá — sou <strong>Genivaldo Junior</strong>',
+      'home.tagline': 'Estudante de Engenharia de Software no Brasil. Apaixonado por design e tecnologia, crio conteúdo e compartilho conhecimento na internet. Saiba um pouco mais <a href="sobre.html">sobre mim</a>.',
+      'home.viewMore': 'Ver mais', 'home.closeMenu': 'Fechar menu', 'home.about': 'Sobre mim',
       'home.intro': 'Olá — sou <strong>Genivaldo Junior</strong>, estudante de Engenharia de Software no Brasil.',
       'home.description': 'Apaixonado por design e tecnologia, crio conteúdo e compartilho conhecimento na internet. Saiba um pouco mais <a href="sobre.html" class="underline text-black-500 hover:text-gray-500">sobre mim</a>.',
-      'home.subscribe': 'Inscreva-se abaixo e me acompanhe no', 'home.email': 'Digite seu e-mail', 'home.copyright': 'Direitos reservados 2025 · Feito por Genivaldo Junior',
+      'home.subscribe': 'Assine minha newsletter.', 'home.email': 'Digite seu e-mail', 'home.copyright': 'Direitos reservados 2025 · Feito por Genivaldo Junior',
       'home.contact': 'Contato', 'home.privacy': 'Privacidade', 'home.terms': 'Termos',
       'about.title': 'Sobre mim', 'about.subtitle': 'Um pouco mais sobre quem eu sou.',
       'about.bio1': 'Sou desenvolvedor e tenho grande entusiasmo por criar experiências digitais intuitivas e marcantes. Meu foco está no desenvolvimento web e para iOS, sempre buscando criar produtos fluidos, funcionais e agradáveis de usar.',
