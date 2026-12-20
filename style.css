@@ -1,5 +1,5 @@
-html:has(body.home-page) { background:#f7f8fa !important; }
-body.home-page { display:block !important; min-height:100vh; padding:0 24px 48px !important; color:#303b48 !important; background:#f7f8fa !important; }
+html:has(body.home-page) { background:#fff !important; }
+body.home-page { display:block !important; min-height:100vh; padding:0 24px 48px !important; color:#303b48 !important; background:#fff !important; }
 body.home-page * { color:#303b48 !important; }
 body.home-page button, body.home-page input { background-color:transparent !important; }
 body.home-page .home-layout { display:block !important; width:min(100%,520px) !important; margin:0 auto !important; padding:clamp(92px,10vh,150px) 0 0 !important; text-align:center !important; }
@@ -14,16 +14,19 @@ body.home-page .home-socials { display:flex !important; align-items:center !impo
 body.home-page .home-socials a { display:grid !important; place-items:center !important; width:18px !important; height:20px !important; padding:0 !important; border:0 !important; border-radius:0 !important; background:transparent !important; box-shadow:none !important; color:#303b48 !important; font-size:0 !important; line-height:1 !important; }
 body.home-page .home-socials svg { display:block !important; width:17px !important; height:17px !important; fill:currentColor !important; stroke:currentColor !important; stroke-width:1.35 !important; }
 body.home-page .home-socials a:nth-child(2) svg { fill:none !important; }
+body.home-page .home-socials a:nth-child(3) svg { fill:none !important; }
 body.home-page .home-view-more { display:inline-flex !important; align-items:center !important; gap:5px !important; margin:0 !important; padding:2px 0 !important; border:0 !important; background:transparent !important; box-shadow:none !important; color:#19324d !important; font:italic 600 17px/1.2 Georgia,'Times New Roman',serif !important; }
 body.home-page .home-view-more span:last-child { color:#19324d !important; font:400 17px/1 Arial,sans-serif !important; }
 body.home-page .home-footer { margin-top:32px !important; color:#444 !important; font-size:14px !important; }
 body.home-page .home-footer a { color:#111 !important; text-decoration:none !important; font-weight:600 !important; }
 body.home-page .home-menu-overlay[hidden] { display:none !important; }
-body.home-page .home-menu-overlay:not([hidden]) { position:fixed; z-index:1000; inset:0; display:grid; place-items:center; padding:24px; background:rgba(255,255,255,.9) !important; -webkit-backdrop-filter:blur(10px); backdrop-filter:blur(10px); }
-body.home-page .home-menu { display:grid !important; gap:4px !important; width:min(100%,360px) !important; margin:0 !important; padding:28px !important; border:1px solid rgba(25,50,77,.1) !important; border-radius:18px !important; background:#fff !important; box-shadow:0 12px 40px rgba(0,0,0,.09) !important; }
+body.home-page .home-menu-overlay:not([hidden]) { position:fixed; z-index:1000; inset:0; display:grid; place-items:center; padding:24px; background:#fff !important; }
+body.home-page .home-menu { display:grid !important; gap:4px !important; width:min(100%,360px) !important; margin:0 !important; padding:28px !important; border:0 !important; border-radius:0 !important; background:#fff !important; box-shadow:none !important; }
 body.home-page .home-menu a { display:block; padding:8px 0 !important; border:0 !important; color:#19324d !important; text-align:center; text-decoration:none; font:italic 600 25px/1.2 Georgia,'Times New Roman',serif !important; }
 body.home-page .home-menu-close { justify-self:center; margin-top:8px; padding:6px 12px; border:0; background:transparent !important; color:#52677e !important; cursor:pointer; }
 body.home-page .home-subscribe { display:none !important; }
+body.home-page .language-switcher { gap:2px !important; padding:0 !important; border:0 !important; border-radius:0 !important; background:transparent !important; }
+body.home-page .language-switcher button { padding:5px 6px !important; border:0 !important; border-radius:0 !important; background:transparent !important; box-shadow:none !important; }
 @media(max-width:600px) {
   body.home-page .home-layout { width:min(100%,420px) !important; padding-top:80px !important; }
   body.home-page .home-heading h1 { font-size:20px !important; }
