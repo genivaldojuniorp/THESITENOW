@@ -1,3 +1,29 @@
+
+
+/* Blue homepage theme inspired by Rychillie. */
+html:has(body.home-page) { background: #eaf2fb !important; }
+body.home-page { color: #19324d !important; background: #eaf2fb !important; padding: 88px 24px 52px; }
+body.home-page * { color: #19324d !important; }
+body.home-page button, body.home-page input { background-color: #fff !important; }
+body.home-page .home-layout { width: min(100%, 1040px); grid-template-columns: minmax(0, 1.2fr) minmax(340px, .8fr); align-items: stretch; gap: 24px; }
+body.home-page .home-portrait { height: 480px; min-height: 0; overflow: hidden; border: 1px solid rgba(25,50,77,.08); border-radius: 28px; background: #d8e7f6; box-shadow: 0 18px 50px rgba(35,68,103,.08); }
+body.home-page .home-portrait img { display: block; width: 100%; height: 100%; min-height: 0; aspect-ratio: 16 / 10; object-fit: cover; object-position: center; }
+body.home-page .home-intro { gap: 14px; margin-bottom: 22px; padding: 24px; border: 1px solid rgba(25,50,77,.07); border-radius: 24px; background: #fff; box-shadow: 0 12px 36px rgba(35,68,103,.06); }
+body.home-page .home-intro p:last-child { color: #52677e !important; }
+body.home-page .home-menu { margin: 0 0 18px; padding: 8px 18px; border: 1px solid rgba(25,50,77,.07); border-radius: 24px; background: #fff; box-shadow: 0 12px 36px rgba(35,68,103,.06); }
+body.home-page .home-menu a { padding: 12px 8px; border-bottom-color: #d5e1ee; font-size: 16px; }
+body.home-page .home-menu a:last-child { border-bottom: 0; }
+body.home-page .home-menu a span:last-child, body.home-page .home-menu a:hover { color: #497cac !important; }
+body.home-page .home-subscribe, body.home-page .home-footer { color: #52677e !important; font-size: 13px; }
+body.home-page .home-email input[type=email] { background: #fff !important; color: #19324d !important; }
+body.home-page #mlb2-50107456 .ml-form-embedSubmit button.primary { background: #3d6f9f !important; color: #fff !important; }
+@media (max-width: 760px) {
+  body.home-page { padding: 76px 20px 36px; }
+  body.home-page .home-layout { max-width: 600px; grid-template-columns: 1fr; gap: 18px; }
+  body.home-page .home-portrait { height: clamp(220px, 54vw, 340px); }
+  body.home-page .home-portrait img { object-position: center 40%; }
+  body.home-page .home-intro { padding: 20px; }
+}
 :root {
   --site-bg: #fff;
   --site-paper: #fff;
