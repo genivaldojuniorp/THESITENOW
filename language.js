@@ -4,7 +4,7 @@
     en: {
       'nav.back': '← Home', 'nav.index': '← Home', 'nav.daily': 'Daily', 'nav.things': 'Things', 'nav.writing': 'Writing',
       'home.heading': "Hello — I'm <strong>Genivaldo Junior</strong>",
-      'home.tagline': 'Software engineering student in Brazil. Design and tech lover, creating content and sharing knowledge over the internet. Find out a little more <a href="sobre.html">about me</a>.',
+      'home.tagline': 'Software engineering student in Brazil.<br>Design and tech lover, creating content and sharing knowledge over the internet.<br>Find out a little more <a href="sobre.html">about me</a>.',
       'home.viewMore': 'View more', 'home.closeMenu': 'Close menu', 'home.about': 'About me',
       'home.intro': "Hello — I'm <strong>Genivaldo Junior</strong>, a software engineering student in Brazil.",
       'home.description': 'Design and tech lover, creating content and sharing knowledge over the internet. Find out a little more <a href="sobre.html" class="underline text-black-500 hover:text-gray-500">about me</a>.',
@@ -23,7 +23,7 @@
     pt: {
       'nav.back': '← Início', 'nav.index': '← Início', 'nav.daily': 'Diário', 'nav.things': 'Projetos', 'nav.writing': 'Textos',
       'home.heading': 'Olá — sou <strong>Genivaldo Junior</strong>',
-      'home.tagline': 'Estudante de Engenharia de Software no Brasil. Apaixonado por design e tecnologia, crio conteúdo e compartilho conhecimento na internet. Saiba um pouco mais <a href="sobre.html">sobre mim</a>.',
+      'home.tagline': 'Estudante de Engenharia de Software no Brasil.<br>Apaixonado por design e tecnologia, crio conteúdo e compartilho conhecimento na internet.<br>Saiba um pouco mais <a href="sobre.html">sobre mim</a>.',
       'home.viewMore': 'Ver mais', 'home.closeMenu': 'Fechar menu', 'home.about': 'Sobre mim',
       'home.intro': 'Olá — sou <strong>Genivaldo Junior</strong>, estudante de Engenharia de Software no Brasil.',
       'home.description': 'Apaixonado por design e tecnologia, crio conteúdo e compartilho conhecimento na internet. Saiba um pouco mais <a href="sobre.html" class="underline text-black-500 hover:text-gray-500">sobre mim</a>.',
