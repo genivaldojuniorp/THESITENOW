@@ -7,7 +7,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Genivaldo Junior</title>
-  <link rel="stylesheet" href="style.css?v=15" />
+  <link rel="stylesheet" href="style.css?v=16" />
   <link rel="stylesheet" href="language.css?v=2" />
   <!-- MailerLite Universal -->
   <script>(function(w,d,e,u,f,l,n){w[f]=w[f]||function(){(w[f].q=w[f].q||[]).push(arguments);},l=d.createElement(e),l.async=1,l.src=u,n=d.getElementsByTagName(e)[0],n.parentNode.insertBefore(l,n);})(window,document,'script','https://assets.mailerlite.com/js/universal.js','ml');ml('account','2875874');</script>
@@ -24,38 +24,45 @@
     <button type="button" data-language="pt" aria-pressed="false">PT</button>
   </nav>
   <main class="home-layout">
-    <div class="home-portrait"><img src="images/foto.png" alt="Genivaldo Junior" /></div>
-    <div class="home-copy">
-      <div class="home-intro">
-        <img src="images/avatarzin.JPG" class="home-avatar" alt="Avatar" />
-        <div>
-          <p><span data-i18n="home.intro">Hello — I'm <strong>Genivaldo Junior</strong>, a software engineering student in Brazil.</span></p>
-          <p><span data-i18n="home.description">Design and tech lover, creating content and sharing knowledge over the internet. Find out a little more <a href="sobre.html">about me</a>.</span></p>
-        </div>
-      </div>
-      <nav class="home-menu">
-        <a href="daily.html"><span data-i18n="nav.daily">Daily</span> <span>›</span></a>
-        <a href="projects.html"><span data-i18n="nav.things">Projects</span> <span>›</span></a>
-        <a href="writing.html"><span data-i18n="nav.writing">Writing</span> <span>›</span></a>
-      </nav>
-      <div class="home-subscribe">
-        <p><span data-i18n="home.subscribe">Subscribe below, and join me on</span> <a href="#">Youtube</a>, <a href="#">LinkedIn</a>, <a href="#">Github</a>, <a href="#">Threads</a>, <a href="#">Instagram</a>, <a href="#">X</a>.</p>
-        <div class="home-email"><div class="ml-embedded" data-form="blrL6R"></div></div>
-      </div>
-      <footer class="home-footer">
-        <p data-i18n="home.copyright">Copyright 2025 · Made by Genivaldo Junior</p>
-        <p><a href="#" data-i18n="home.contact">Contact</a> :: <a href="Privacy.html" data-i18n="home.privacy">Privacy</a> :: <a href="#" data-i18n="home.terms">Terms</a></p>
-      </footer>
-    </div>
+    <header class="home-heading">
+      <h1 data-i18n="home.heading">Hello — I'm <strong>Genivaldo Junior</strong></h1>
+      <p data-i18n="home.tagline">Software engineering student in Brazil. Design and tech lover, creating content and sharing knowledge over the internet. Find out a little more <a href="sobre.html">about me</a>.</p>
+    </header>
+    <figure class="home-portrait"><img src="images/foto.png" alt="Genivaldo Junior" /></figure>
+    <nav class="home-actions" aria-label="Social links and more pages">
+      <div class="home-socials"><a href="#">GitHub</a><a href="#">X</a><a href="#">LinkedIn</a><a href="#">Threads</a><a href="#">Instagram</a><a href="#">YouTube</a></div>
+      <button class="home-view-more" id="home-view-more" type="button" aria-expanded="false" aria-controls="home-menu-panel"><span data-i18n="home.viewMore">View more</span><span aria-hidden="true">＋</span></button>
+    </nav>
+    <section class="home-subscribe"><p data-i18n="home.subscribe">Subscribe to my newsletter.</p><div class="home-email"><div class="ml-embedded" data-form="blrL6R"></div></div></section>
+    <footer class="home-footer">
+      <p data-i18n="home.copyright">Copyright 2025 · Made by Genivaldo Junior</p>
+      <p><a href="#" data-i18n="home.contact">Contact</a> :: <a href="Privacy.html" data-i18n="home.privacy">Privacy</a> :: <a href="#" data-i18n="home.terms">Terms</a></p>
+    </footer>
   </main>
+  <section class="home-menu-overlay" id="home-menu-panel" role="dialog" aria-modal="true" aria-label="Additional navigation" hidden>
+    <nav class="home-menu" aria-label="More pages">
+      <a href="daily.html" data-i18n="nav.daily">Daily</a><a href="projects.html" data-i18n="nav.things">Projects</a><a href="writing.html" data-i18n="nav.writing">Writing</a><a href="sobre.html" data-i18n="home.about">About me</a>
+      <button class="home-menu-close" id="home-menu-close" type="button"><span data-i18n="home.closeMenu">Close menu</span> <span aria-hidden="true">×</span></button>
+    </nav>
+  </section>
   <script>
     const siteIntro = document.querySelector('.site-intro');
     if (siteIntro && document.documentElement.classList.contains('intro-enabled')) {
-      window.setTimeout(() => {
-        siteIntro.classList.add('is-leaving');
-        window.setTimeout(() => document.documentElement.classList.remove('intro-enabled'), 420);
-      }, 680);
+      window.setTimeout(() => { siteIntro.classList.add('is-leaving'); window.setTimeout(() => document.documentElement.classList.remove('intro-enabled'), 420); }, 680);
     }
+    const viewMoreButton = document.getElementById('home-view-more');
+    const homeMenuPanel = document.getElementById('home-menu-panel');
+    const closeMenuButton = document.getElementById('home-menu-close');
+    function setHomeMenuOpen(open) {
+      homeMenuPanel.hidden = !open;
+      viewMoreButton.setAttribute('aria-expanded', String(open));
+      document.body.classList.toggle('home-menu-open', open);
+      if (open) closeMenuButton.focus(); else viewMoreButton.focus();
+    }
+    viewMoreButton.addEventListener('click', () => setHomeMenuOpen(true));
+    closeMenuButton.addEventListener('click', () => setHomeMenuOpen(false));
+    document.addEventListener('keydown', event => { if (event.key === 'Escape' && !homeMenuPanel.hidden) setHomeMenuOpen(false); });
+    homeMenuPanel.addEventListener('click', event => { if (event.target === homeMenuPanel) setHomeMenuOpen(false); });
   </script>
   <script>
     document.addEventListener('click', function(event) {
@@ -64,9 +71,7 @@
       const form = button.closest('#mlb2-50107456');
       const captcha = form && form.querySelector('.ml-form-recaptcha');
       if (captcha && !form.classList.contains('show-captcha')) {
-        form.classList.add('show-captcha');
-        event.preventDefault();
-        event.stopImmediatePropagation();
+        form.classList.add('show-captcha'); event.preventDefault(); event.stopImmediatePropagation();
         captcha.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
       }
     }, true);
