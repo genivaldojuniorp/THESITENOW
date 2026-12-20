@@ -265,3 +265,18 @@ body.home-page #mlb2-50107456 .ml-form-embedSubmit button.primary { background:#
   body.home-page .home-view-more { font-size:25px; }
   body.home-page .home-footer { margin-top:36px; font-size:13px; }
 }
+/* Homepage sizing */
+body.home-page .home-layout{display:block!important;width:min(100%,920px)!important;grid-template-columns:1fr!important;padding-top:86px!important;text-align:center!important}
+body.home-page .home-heading{max-width:900px!important;margin:0 auto 24px!important}
+body.home-page .home-heading h1{font-size:22px!important;line-height:1.2!important;margin-bottom:14px!important}
+body.home-page .home-heading p{max-width:780px!important;font-size:15px!important;line-height:1.5!important}
+body.home-page .home-portrait{display:block!important;width:min(48vw,832px)!important;height:auto!important;aspect-ratio:4/3!important;margin:0 auto!important;border:0!important;border-radius:18px!important;box-shadow:none!important}
+body.home-page .home-portrait img{width:100%!important;height:100%!important;aspect-ratio:4/3!important;object-fit:cover!important}
+body.home-page .home-actions{gap:18px 32px!important;margin:22px auto 0!important}
+body.home-page .home-socials{gap:8px 12px!important}
+body.home-page .home-socials a{display:grid!important;place-items:center!important;width:18px!important;height:20px!important;color:#555!important;font-size:0!important}
+body.home-page .home-socials svg{display:block!important;width:16px!important;height:16px!important;fill:currentColor!important;stroke:currentColor!important;stroke-width:1.35!important}
+body.home-page .home-view-more{gap:5px!important;padding:2px 0!important;color:#555!important;font-size:16px!important}
+body.home-page .home-view-more span:last-child{color:#555!important;font-size:16px!important}
+body.home-page .home-footer{margin-top:30px!important;font-size:13px!important}
+@media(max-width:760px){body.home-page .home-layout{padding-top:86px!important}body.home-page .home-portrait{width:min(100%,520px)!important}body.home-page .home-heading h1{font-size:22px!important}body.home-page .home-actions{gap:16px 22px!important;margin-top:20px!important}}
