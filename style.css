@@ -1,4 +1,4 @@
-
+test
 
 
 html:has(body.home-page) { background: #eaf2fb !important; }
@@ -265,18 +265,32 @@ body.home-page #mlb2-50107456 .ml-form-embedSubmit button.primary { background:#
   body.home-page .home-view-more { font-size:25px; }
   body.home-page .home-footer { margin-top:36px; font-size:13px; }
 }
-/* Homepage sizing */
-body.home-page .home-layout{display:block!important;width:min(100%,920px)!important;grid-template-columns:1fr!important;padding-top:86px!important;text-align:center!important}
-body.home-page .home-heading{max-width:900px!important;margin:0 auto 24px!important}
-body.home-page .home-heading h1{font-size:22px!important;line-height:1.2!important;margin-bottom:14px!important}
-body.home-page .home-heading p{max-width:780px!important;font-size:15px!important;line-height:1.5!important}
-body.home-page .home-portrait{display:block!important;width:min(48vw,832px)!important;height:auto!important;aspect-ratio:4/3!important;margin:0 auto!important;border:0!important;border-radius:18px!important;box-shadow:none!important}
-body.home-page .home-portrait img{width:100%!important;height:100%!important;aspect-ratio:4/3!important;object-fit:cover!important}
-body.home-page .home-actions{gap:18px 32px!important;margin:22px auto 0!important}
-body.home-page .home-socials{gap:8px 12px!important}
-body.home-page .home-socials a{display:grid!important;place-items:center!important;width:18px!important;height:20px!important;color:#555!important;font-size:0!important}
-body.home-page .home-socials svg{display:block!important;width:16px!important;height:16px!important;fill:currentColor!important;stroke:currentColor!important;stroke-width:1.35!important}
-body.home-page .home-view-more{gap:5px!important;padding:2px 0!important;color:#555!important;font-size:16px!important}
-body.home-page .home-view-more span:last-child{color:#555!important;font-size:16px!important}
-body.home-page .home-footer{margin-top:30px!important;font-size:13px!important}
-@media(max-width:760px){body.home-page .home-layout{padding-top:86px!important}body.home-page .home-portrait{width:min(100%,520px)!important}body.home-page .home-heading h1{font-size:22px!important}body.home-page .home-actions{gap:16px 22px!important;margin-top:20px!important}}
+/* Homepage proportions follow the compact reference layout. */
+body.home-page .home-layout { display:block!important; width:min(100%, 520px)!important; padding-top:clamp(92px, 10vh, 150px)!important; text-align:center!important; }
+body.home-page .home-heading { max-width:100%!important; margin:0 auto 28px!important; }
+body.home-page .home-heading h1 { margin:0 0 14px!important; color:#315d87!important; font-size:22px!important; line-height:1.2!important; }
+body.home-page .home-heading p { max-width:480px!important; margin:0 auto!important; color:#303b48!important; font-size:15px!important; line-height:1.55!important; }
+body.home-page .home-portrait { display:block!important; width:min(100%, 416px)!important; height:312px!important; margin:0 auto!important; overflow:hidden!important; border:0!important; border-radius:18px!important; background:transparent!important; box-shadow:none!important; }
+body.home-page .home-portrait img { display:block!important; width:100%!important; height:100%!important; object-fit:contain!important; object-position:center!important; transform:rotate(90deg) scale(.746)!important; }
+body.home-page .home-actions { display:flex!important; align-items:center!important; justify-content:center!important; gap:0 42px!important; margin:20px auto 0!important; }
+body.home-page .home-socials { display:flex!important; align-items:center!important; justify-content:center!important; gap:16px!important; }
+body.home-page .home-socials a { display:grid!important; place-items:center!important; width:16px!important; height:18px!important; padding:0!important; border:0!important; border-radius:0!important; background:transparent!important; box-shadow:none!important; color:#555!important; font-size:0!important; line-height:1!important; }
+body.home-page .home-socials svg { display:block!important; width:15px!important; height:15px!important; fill:currentColor!important; stroke:currentColor!important; stroke-width:1.35!important; }
+body.home-page .home-socials a:nth-child(2) svg { fill:none!important; }
+body.home-page .home-view-more { display:inline-flex!important; align-items:center!important; gap:5px!important; margin:0!important; padding:2px 0!important; border:0!important; background:transparent!important; box-shadow:none!important; color:#555!important; font-size:17px!important; line-height:1.2!important; }
+body.home-page .home-view-more span:last-child { color:#555!important; font-size:17px!important; }
+body.home-page .home-footer { margin-top:32px!important; color:#444!important; font-size:14px!important; }
+body.home-page .home-footer a { color:#111!important; text-decoration:none!important; font-weight:600!important; }
+body.home-page .home-menu-overlay:not([hidden]) { background:rgba(255,255,255,.9)!important; }
+body.home-page .home-menu { width:min(100%, 360px)!important; padding:28px!important; gap:4px!important; border-radius:18px!important; box-shadow:0 12px 40px rgba(0,0,0,.09)!important; }
+body.home-page .home-menu a { font-size:25px!important; }
+@media(max-width:600px) {
+  body.home-page .home-layout { width:min(100%, 420px)!important; padding-top:80px!important; }
+  body.home-page .home-heading h1 { font-size:20px!important; }
+  body.home-page .home-heading p { font-size:14px!important; }
+  body.home-page .home-portrait { width:min(100%, 416px)!important; height:auto!important; aspect-ratio:4/3!important; }
+  body.home-page .home-portrait img { transform:none!important; object-fit:cover!important; }
+  body.home-page .home-actions { gap:0 22px!important; }
+  body.home-page .home-socials { gap:12px!important; }
+  body.home-page .home-view-more { font-size:15px!important; }
+}
