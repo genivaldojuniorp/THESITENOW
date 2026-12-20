@@ -1,6 +1,6 @@
 
 
-/* Blue homepage theme inspired by Rychillie. */
+
 html:has(body.home-page) { background: #eaf2fb !important; }
 body.home-page { color: #19324d !important; background: #eaf2fb !important; padding: 88px 24px 52px; }
 body.home-page * { color: #19324d !important; }
